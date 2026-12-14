@@ -61,7 +61,7 @@ xte = cross-track error of the true rear axle; EKF rows: worst of seeds 0-4 on h
 | mpc | truth | haul_nominal | 0.066 | 0.367 | 0.68 | 0.207 | n/a |
 | mpc | truth | haul_outage | 0.066 | 0.367 | 0.68 | 0.207 | 0.272 |
 
-MPC solve time (OSQP, haul_nominal): mean 1.48 ms, p99 7.68 ms.
+MPC solve time (OSQP, haul_nominal): mean 1.11 ms, p99 2.67 ms.
 
 ## Stability margins (results/margins.json)
 
@@ -71,7 +71,7 @@ Linearized lateral loop at 10 m/s on the identified model, 50 ms delay (Pade 2).
 |---|---|---|---|---|
 | stanley | 7.9 | 26.8 | 7.5 | 24.9 |
 | pure_pursuit | 13.7 | 29.9 | 13.3 | 28.6 |
-| mpc | 28.7 | 25.0 | 29.8 | 23.5 |
+| mpc | 7.0 | 16.8 | 6.5 | 14.9 |
 
 Stanley gain sweep (analysis only): k=0.2: GM 10.6 dB / PM 43.1 deg, k=0.4: GM 9.6 dB / PM 36.7 deg, k=0.6: GM 8.7 dB / PM 31.4 deg, k=0.8: GM 7.9 dB / PM 26.8 deg, k=1.0: GM 7.1 dB / PM 22.9 deg, k=1.5: GM 5.2 dB / PM 15.2 deg
 
@@ -89,11 +89,11 @@ See results/accuracy_qualification.md (seed 0 only).
 ```
 {
  "pytest": {
-  "tests": 68,
+  "tests": 70,
   "failures": 6,
   "errors": 0,
   "skipped": 0,
-  "passed": 62
+  "passed": 64
  },
  "gtest": {
   "tests": 7,
@@ -114,7 +114,7 @@ See results/accuracy_qualification.md (seed 0 only).
    "skipped": 0
   },
   "unit": {
-   "passed": 38,
+   "passed": 40,
    "failed": 0,
    "skipped": 0
   }

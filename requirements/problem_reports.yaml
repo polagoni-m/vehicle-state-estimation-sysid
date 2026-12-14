@@ -134,7 +134,7 @@ reports:
       results/margins.json: stanley pm_deg = 26.8 at w = 2.03 rad/s, gm 7.9 dB
       (CTL-005 passes); true plant pm 24.9 deg. Gain sweep: k = 0.2 / 0.4 /
       0.6 / 0.8 / 1.0 / 1.5 gives PM 43.1 / 36.7 / 31.4 / 26.8 / 22.9 /
-      15.2 deg. Pure Pursuit (29.9 deg) and MPC (25.0 deg) also sit below
+      15.2 deg. Pure Pursuit (29.9 deg) and MPC (16.8 deg) also sit below
       45 deg, but no requirement covers them.
     root_cause: >-
       The Stanley law delta = -e_psi - atan(k e_f / (v + k_soft)) applies a

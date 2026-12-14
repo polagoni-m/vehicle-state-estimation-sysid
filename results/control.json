@@ -170,8 +170,8 @@
      "heading_rms_deg_mean": 1.377671108457525,
      "speed_rms_max": 0.0571724071931918,
      "all_completed": true,
-     "mpc_solve_ms_mean": 1.0482562615843813,
-     "mpc_solve_ms_p99": 2.1909826600159428
+     "mpc_solve_ms_mean": 1.1377300597906375,
+     "mpc_solve_ms_p99": 2.5192891200344945
     },
     "lane_change": {
      "n_runs": 1,
@@ -181,8 +181,8 @@
      "heading_rms_deg_mean": 1.4913802236613098,
      "speed_rms_max": 0.03915658304884613,
      "all_completed": true,
-     "mpc_solve_ms_mean": 1.0945932336136317,
-     "mpc_solve_ms_p99": 2.383933279995176
+     "mpc_solve_ms_mean": 1.093129013441881,
+     "mpc_solve_ms_p99": 2.618164659997999
     },
     "haul_nominal": {
      "n_runs": 5,
@@ -192,8 +192,8 @@
      "heading_rms_deg_mean": 0.8970854535438862,
      "speed_rms_max": 0.20571876390297017,
      "all_completed": true,
-     "mpc_solve_ms_mean": 1.4816105637482733,
-     "mpc_solve_ms_p99": 7.681722000006645
+     "mpc_solve_ms_mean": 1.1051127507646843,
+     "mpc_solve_ms_p99": 2.6657229999727887
     },
     "haul_outage": {
      "n_runs": 5,
@@ -204,8 +204,8 @@
      "speed_rms_max": 0.2031847744638288,
      "all_completed": true,
      "xte_max_outage": 1.5160489994316322,
-     "mpc_solve_ms_mean": 1.5019268026430668,
-     "mpc_solve_ms_p99": 9.794151159995893
+     "mpc_solve_ms_mean": 1.1159208697060292,
+     "mpc_solve_ms_p99": 2.918899640008027
     }
    },
    "truth": {
@@ -217,8 +217,8 @@
      "heading_rms_deg_mean": 1.0529322663344474,
      "speed_rms_max": 0.05775073349515981,
      "all_completed": true,
-     "mpc_solve_ms_mean": 1.1040539739189903,
-     "mpc_solve_ms_p99": 2.642753799997308
+     "mpc_solve_ms_mean": 1.181897943371243,
+     "mpc_solve_ms_p99": 2.7116874201578853
     },
     "lane_change": {
      "n_runs": 1,
@@ -228,8 +228,8 @@
      "heading_rms_deg_mean": 0.7942335335392545,
      "speed_rms_max": 0.023390503492643683,
      "all_completed": true,
-     "mpc_solve_ms_mean": 0.994396265100389,
-     "mpc_solve_ms_p99": 2.3865399500081703
+     "mpc_solve_ms_mean": 1.0645265755039153,
+     "mpc_solve_ms_p99": 2.5710047001780354
     },
     "haul_nominal": {
      "n_runs": 1,
@@ -239,8 +239,8 @@
      "heading_rms_deg_mean": 0.6777100528429678,
      "speed_rms_max": 0.20680259517163455,
      "all_completed": true,
-     "mpc_solve_ms_mean": 1.4115476422871738,
-     "mpc_solve_ms_p99": 3.9395500000011934
+     "mpc_solve_ms_mean": 1.1671563009157606,
+     "mpc_solve_ms_p99": 2.644609999879322
     },
     "haul_outage": {
      "n_runs": 1,
@@ -251,8 +251,8 @@
      "speed_rms_max": 0.20680259517163455,
      "all_completed": true,
      "xte_max_outage": 0.27153624418812683,
-     "mpc_solve_ms_mean": 1.3168615483371087,
-     "mpc_solve_ms_p99": 4.166524400005765
+     "mpc_solve_ms_mean": 1.1229118932120492,
+     "mpc_solve_ms_p99": 2.7337593999618583
     }
    }
   }

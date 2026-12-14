@@ -650,6 +650,22 @@
    "evidence": []
   },
   {
+   "nodeid": "tests/unit/test_control.py::test_mpc_linear_law_used_for_margins_matches_controller",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_mpc_margins_include_controller_states",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
    "nodeid": "tests/unit/test_estimators.py::test_jacobian_matches_finite_difference",
    "reqs": [],
    "level": "unit",

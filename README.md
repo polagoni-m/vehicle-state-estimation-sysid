@@ -104,7 +104,12 @@ speed `u = u0 + (v_ref - v0)/K + (tau/K) a_ref + PI`, IMC gains
 
 **Margins**: `L(s) = K (sI - A)^-1 B D(s)` on states `[vy, r, delta, e_psi, e_y]`,
 with the loop broken at the steering command and `D(s)` a 2nd-order Pade
-approximation of a 50 ms delay.
+approximation of a 50 ms delay. The MPC is not a static gain: its first move
+is `u = -k_y e_y - k_psi e_psi - k_d delta_hat + a u_prev`, where `delta_hat`
+is the controller's own actuator model and `a u_prev` comes from the rate
+penalty. Both stay inside the controller,
+`C(s) = 1 / (1 + k_d / (tau s + 1) - a D_T(s))`, and the MPC loop is
+`[k_psi, k_y] (sI - A)^-1 B D(s) C(s)`.
 
 ## Results
 
@@ -184,7 +189,7 @@ on haul_*, seed 0 elsewhere. Selected rows; the full table is in
 | mpc | ekf | figure8 | 0.238 | 0.563 | 1.38 | 0.057 | n/a |
 | mpc | ekf | lane_change | 0.256 | 0.772 | 1.49 | 0.039 | n/a |
 
-MPC solve time (OSQP, haul_nominal): mean 1.48 ms, p99 7.68 ms.
+MPC solve time (OSQP, haul_nominal): mean 1.11 ms, p99 2.67 ms.
 
 ### Stability margins (`results/margins.json`)
 
@@ -194,7 +199,7 @@ Linearized lateral loop at 10 m/s on the identified model, 50 ms delay (Pade 2).
 |---|---|---|---|---|
 | stanley | 7.9 | 26.8 | 7.5 | 24.9 |
 | pure_pursuit | 13.7 | 29.9 | 13.3 | 28.6 |
-| mpc | 28.7 | 25.0 | 29.8 | 23.5 |
+| mpc | 7.0 | 16.8 | 6.5 | 14.9 |
 
 Stanley gain sweep (analysis only): k=0.2: GM 10.6 dB / PM 43.1 deg, k=0.4: GM 9.6 dB / PM 36.7 deg, k=0.6: GM 8.7 dB / PM 31.4 deg, k=0.8: GM 7.9 dB / PM 26.8 deg, k=1.0: GM 7.1 dB / PM 22.9 deg, k=1.5: GM 5.2 dB / PM 15.2 deg
 
@@ -209,7 +214,7 @@ so timings are indicative only).
 
 | Suite | Tests | Passed | Failed |
 |---|---|---|---|
-| pytest unit | 38 | 38 | 0 |
+| pytest unit | 40 | 40 | 0 |
 | pytest sim | 23 | 17 | 6 |
 | pytest replay | 7 | 7 | 0 |
 | GoogleTest (C++) | 7 | 7 | 0 |
@@ -235,7 +240,7 @@ Failing requirements and their problem reports (`requirements/problem_reports.ya
 | Req | Metric = measured (limit) | Report | Root cause (short) |
 |---|---|---|---|
 | LOC-010 | ekf.gnss_nis_mean = 1.261 (1.5..2.5) | PR-001 | Filter R (0.50 m) is inflated over the simulated GNSS error (0.40 m white + 0.15 m Gauss-Markov); the slowly varying part is followed by the state and the 99 % gate cuts the tail, so innovations look small. |
-| LOC-008, LOC-009 | nees_in_bounds = 0.478 EKF and UKF (>= 0.9) | PR-002 | The correlated GNSS error (tau 30 s) is treated as white, so P shrinks as if it averaged out. The filter is over-confident (position NEES mean 3.76 vs 2). EKF and UKF agree, so it is the noise model, not the linearization. |
+| LOC-008, LOC-009 | nees_in_bounds = 0.478 EKF and UKF (>= 0.9) | PR-002 | The correlated GNSS error (tau 30 s) is treated as white, so P shrinks as if it averaged out. The filter is over-confident in position (position NEES mean 3.76 vs 2). With the Gauss-Markov error removed from the logs, position NEES drops to 0.99 but the 7-state NEES is still in the band only 0.344 of the time (speed/scale under-confident, accelerometer bias over-confident; `results/consistency/gnss_noise_model_check.json`). |
 | LOC-005 | ekf.lat_p99_outage = 2.273 m (<= 1.5 m) | PR-003 | During the 30 s outage, the heading error at outage start (yaw RMSE 0.32 deg) integrates into lateral drift at haul speed. Heading has no direct measurement. |
 | CTL-007 | xte max in outage = 1.533 m (<= 1.5 m) | PR-003 | Same estimator drift. With truth feedback, xte in outage is 0.27-0.64 m, so the control loop itself is not the cause. |
 | CTL-006 | Stanley PM = 26.8 deg (>= 45 deg) | PR-004 | The Stanley heading term has fixed unity gain. The crossover at 2.03 rad/s, near the steering-actuator pole, plus the 50 ms delay, removes the phase. Even k = 0.2 only reaches 43.1 deg. |

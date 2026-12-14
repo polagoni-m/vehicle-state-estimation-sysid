@@ -55,7 +55,7 @@ class Path:
         around the previous index (paths may cross themselves, e.g. figure-8).
         """
         lo = max(self._hint - window // 4, 0)
-        hi = min(self._hint + window, len(self.x))
+        hi = min(self._hint + window + 1, len(self.x))
         d2 = (self.x[lo:hi] - px) ** 2 + (self.y[lo:hi] - py) ** 2
         i = lo + int(np.argmin(d2))
         self._hint = i

@@ -1,0 +1,4 @@
+# Requirement id -> GoogleTest name patterns (fnmatch, "Suite.Test").
+map:
+  LOC-007: ['EkfGating.*']
+  LOC-012: ['EkfMatchesPython.*']

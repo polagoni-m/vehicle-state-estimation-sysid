@@ -1,0 +1,422 @@
+# Localization, system-identification and control requirements for
+# vehicle-state-estimation-sysid (simulated haul-truck-like Ackermann vehicle).
+#
+# Each requirement is a "shall" statement with one measurable acceptance
+# criterion. The limits were written from the design (sensor noise levels,
+# lane/haul-road geometry, real-time budget, usual control-design targets)
+# BEFORE any estimator, identification or controller code existed in this
+# repository, and before any result was produced. They are not changed to make
+# a result pass: a requirement that is not met stays FAIL and gets an entry in
+# requirements/problem_reports.yaml.
+#
+# Fields
+#   id            category prefix + number (LOC localization, SID system
+#                 identification, CTL control)
+#   text          the requirement
+#   level         verification level(s): unit | sim | replay (a list).
+#                 unit   = pytest/gtest on functions and classes
+#                 sim    = closed-loop or Monte Carlo simulation results
+#                 replay = estimators re-run on recorded sensor logs
+#   scenario      scenario(s) producing the evidence
+#   metric        name of the value in the results file that is compared
+#   limit         {op, value, unit}; op is <=, >=, == or between
+#   rationale     where the number comes from
+#   set_on / set_at_commit
+#                 date the limit was written and the HEAD commit at that time
+#
+# Definitions used below
+#   horizontal error   Euclidean error of the estimated rear-axle position (m)
+#   lateral error      component of the position error perpendicular to the
+#                      true heading (m)
+#   convergence        the first 10 s of every run are excluded from accuracy
+#                      metrics (filter start-up from the sampled initial error)
+#   outage window      the time during which GNSS is unavailable (tunnel)
+#   Monte Carlo        25 seeds (0-24) per scenario; sensor noise, biases,
+#                      odometry scale, multipath events and initial estimate
+#                      error differ per seed
+#   cross-track error  distance from the true rear-axle position to the path
+#
+# Sensor design values (simulator truth): GNSS 10 Hz, white noise 0.4 m per
+# axis plus a Gauss-Markov error of 0.15 m (30 s), multipath jumps 4-15 m;
+# IMU 100 Hz, gyro noise 0.002 rad/s per sample, accel 0.05 m/s^2 per sample;
+# wheel speed 50 Hz, scale error 2 % (1 sigma), noise 0.05 m/s.
+
+meta:
+  document: vehicle_se_requirements
+  version: 1
+  thresholds_frozen_on: '2026-12-14'
+  baseline_commit: 8a9708d
+  environment: Python 3.12 / NumPy simulator, WSL2 Ubuntu 24.04, ROS 2 Jazzy (comparison only)
+  results_known_when_written: none (no estimator or controller code existed)
+
+requirements:
+  # ---------------------------------------------------------------- LOC
+  - id: LOC-001
+    category: localization
+    text: >-
+      The EKF shall estimate the rear-axle horizontal position with an RMSE of
+      at most 0.50 m on the haul-road loop with nominal GNSS (multipath
+      present, no outage), averaged over the Monte Carlo seeds.
+    level: [sim]
+    scenario: haul_nominal
+    metric: ekf.pos_rmse_mean
+    limit: {op: '<=', value: 0.50, unit: m}
+    rationale: >-
+      Raw GNSS horizontal RMS is about 0.6 m (0.4 m white + 0.15 m correlated
+      per axis); fusing IMU and odometry must at least improve on raw GNSS.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-002
+    category: localization
+    text: >-
+      The UKF shall estimate the rear-axle horizontal position with an RMSE of
+      at most 0.50 m on haul_nominal, averaged over the Monte Carlo seeds.
+    level: [sim]
+    scenario: haul_nominal
+    metric: ukf.pos_rmse_mean
+    limit: {op: '<=', value: 0.50, unit: m}
+    rationale: Same accuracy target as the EKF (LOC-001).
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-003
+    category: localization
+    text: >-
+      The EKF horizontal error CEP95 on haul_nominal (all seeds pooled, after
+      convergence) shall be at most 1.0 m.
+    level: [sim]
+    scenario: haul_nominal
+    metric: ekf.cep95
+    limit: {op: '<=', value: 1.0, unit: m}
+    rationale: >-
+      Half of the clearance a 1.0 m-per-side haul-road lane margin allows; the
+      95 % containment radius is the usual accuracy-qualification statistic.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-004
+    category: localization
+    text: >-
+      The EKF horizontal error CEP95 inside GNSS outage windows (20 s and 30 s
+      tunnels on haul_outage, all seeds pooled) shall be at most 2.5 m.
+    level: [sim]
+    scenario: haul_outage
+    metric: ekf.cep95_outage
+    limit: {op: '<=', value: 2.5, unit: m}
+    rationale: >-
+      Dead reckoning on IMU + calibrated odometry for up to 30 s at about
+      10 m/s (300 m): 0.5 % distance error and 0.3 deg heading error give
+      about 2 m; 2.5 m keeps the vehicle inside a widened tunnel lane.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-005
+    category: localization
+    text: >-
+      The 99th percentile of the absolute EKF lateral error inside GNSS
+      outage windows (haul_outage, all seeds) shall be at most 1.5 m.
+    level: [sim]
+    scenario: haul_outage
+    metric: ekf.lat_p99_outage
+    limit: {op: '<=', value: 1.5, unit: m}
+    rationale: >-
+      Lateral error is what drives the vehicle out of the lane; 1.5 m is half
+      of the spare width between a 5.5 m wide truck and an 8.5 m haul lane.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-006
+    category: localization
+    text: >-
+      The EKF yaw RMSE on haul_nominal (mean over seeds, after convergence)
+      shall be at most 1.0 deg.
+    level: [sim]
+    scenario: haul_nominal
+    metric: ekf.yaw_rmse_deg_mean
+    limit: {op: '<=', value: 1.0, unit: deg}
+    rationale: >-
+      1 deg heading error over a 20 m lookahead is 0.35 m lateral offset,
+      which the path-tracking controllers tolerate.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-007
+    category: localization
+    text: >-
+      The EKF NIS chi-square gate shall reject at least 95 % of GNSS epochs
+      corrupted by a multipath jump (offset of 4 m or more) over all
+      haul_nominal seeds.
+    level: [unit, sim]
+    scenario: haul_nominal
+    metric: ekf.outlier_rejection_rate
+    limit: {op: '>=', value: 0.95, unit: fraction}
+    rationale: >-
+      A 4 m jump against a predicted innovation sigma below 1 m gives a NIS
+      far above the 99 % gate (9.21 for 2 dof); missed outliers would pull
+      the estimate by metres.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-008
+    category: consistency
+    text: >-
+      The Monte Carlo average NEES of the EKF (7-state) on haul_nominal shall
+      lie inside the two-sided 95 % chi-square bounds for at least 90 % of
+      the evaluated epochs (1 Hz grid, after convergence).
+    level: [sim]
+    scenario: haul_nominal
+    metric: ekf.nees_in_bounds
+    limit: {op: '>=', value: 0.90, unit: fraction}
+    rationale: >-
+      A consistent filter would be inside the 95 % band about 95 % of the
+      time; 90 % allows for model mismatch (sideslip, slip, correlated GNSS).
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-009
+    category: consistency
+    text: >-
+      The Monte Carlo average NEES of the UKF (7-state) on haul_nominal shall
+      lie inside the two-sided 95 % chi-square bounds for at least 90 % of
+      the evaluated epochs.
+    level: [sim]
+    scenario: haul_nominal
+    metric: ukf.nees_in_bounds
+    limit: {op: '>=', value: 0.90, unit: fraction}
+    rationale: Same consistency target as the EKF (LOC-008).
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-010
+    category: consistency
+    text: >-
+      The mean GNSS NIS of the EKF (accepted updates, all haul_nominal seeds)
+      shall be between 1.5 and 2.5 (2 degrees of freedom).
+    level: [sim]
+    scenario: haul_nominal
+    metric: ekf.gnss_nis_mean
+    limit: {op: between, value: [1.5, 2.5], unit: '-'}
+    rationale: >-
+      The expected NIS of a 2-dof innovation is 2; +/-25 % allows for the
+      unmodelled correlated GNSS error and the gate truncation.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-011
+    category: localization
+    text: >-
+      5 s after GNSS returns from an outage, the EKF horizontal error shall be
+      at most 1.0 m in every outage of every haul_outage seed.
+    level: [sim]
+    scenario: haul_outage
+    metric: ekf.recovery_err_5s_max
+    limit: {op: '<=', value: 1.0, unit: m}
+    rationale: >-
+      50 GNSS epochs are enough to re-converge; the gate must not lock out
+      valid fixes after the drift of an outage.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-012
+    category: implementation
+    text: >-
+      The C++/Eigen EKF shall reproduce the Python EKF state on the same
+      inputs with a maximum absolute difference of at most 1e-6 (all states,
+      all steps).
+    level: [unit, replay]
+    scenario: haul_outage (seed 0 log) and the gtest fixture
+    metric: cpp_vs_python.max_abs_diff
+    limit: {op: '<=', value: 1.0e-6, unit: '-'}
+    rationale: >-
+      Same algorithm in double precision; differences should be round-off
+      only. 1e-6 m / rad is far below any physical significance.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-013
+    category: implementation
+    text: >-
+      The C++ EKF shall process one 100 Hz IMU step (predict plus any due
+      odometry/GNSS update) in at most 50 us on average.
+    level: [replay]
+    scenario: haul_outage (seed 0 log)
+    metric: runtime.cpp_ekf_step_us_mean
+    limit: {op: '<=', value: 50.0, unit: us}
+    rationale: >-
+      0.5 % of the 10 ms IMU period, leaving the budget to the controller and
+      the rest of an embedded autonomy stack.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: LOC-014
+    category: implementation
+    text: >-
+      Re-running an estimator on a recorded sensor log shall be
+      deterministic: two replays of the same log give bit-identical output.
+    level: [replay]
+    scenario: recorded logs in data/logs
+    metric: replay.max_abs_diff_between_runs
+    limit: {op: '==', value: 0.0, unit: '-'}
+    rationale: Log replay is used for regression; it must not depend on run order or time.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  # ---------------------------------------------------------------- SID
+  - id: SID-001
+    category: system_identification
+    text: >-
+      The identified steering-to-yaw-rate model shall reproduce the yaw rate
+      of a held-out PRBS steering maneuver with an NRMSE fit of at least 90 %.
+    level: [unit, sim]
+    scenario: sysid_steer_prbs (held out)
+    metric: steer_yaw.fit_val_pct
+    limit: {op: '>=', value: 90.0, unit: '%'}
+    rationale: >-
+      90 % is a common acceptance level for a model used for controller
+      design (margins are computed on it, CTL-005/006).
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: SID-002
+    category: system_identification
+    text: >-
+      The identified throttle-to-speed first-order-plus-delay model shall
+      reproduce the speed of a held-out throttle maneuver with an NRMSE fit
+      of at least 90 %.
+    level: [unit, sim]
+    scenario: sysid_throttle_steps (held out)
+    metric: throttle_speed.fit_val_pct
+    limit: {op: '>=', value: 90.0, unit: '%'}
+    rationale: The model provides the longitudinal feed-forward; same 90 % target.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: SID-003
+    category: system_identification
+    text: >-
+      The front and rear cornering stiffness identified from the chirp
+      maneuver shall each be within 10 % of the simulator value.
+    level: [sim]
+    scenario: sysid_steer_chirp
+    metric: bicycle.max_cornering_stiffness_rel_err
+    limit: {op: '<=', value: 0.10, unit: fraction}
+    rationale: >-
+      Simulation only: the true value is known, so the identification method
+      itself can be checked. 10 % is the usual spread of tire data.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: SID-004
+    category: system_identification
+    text: >-
+      The identified steering-to-yaw-rate model magnitude shall agree with
+      the non-parametric (Welch cross-spectral) frequency-response estimate
+      within 2 dB RMS over 0.02-1.0 Hz where the coherence is at least 0.9.
+    level: [sim]
+    scenario: sysid_steer_chirp
+    metric: steer_yaw.freq_mag_rms_err_db
+    limit: {op: '<=', value: 2.0, unit: dB}
+    rationale: >-
+      Checks the parametric model against a model-free estimate in the band
+      the lateral controllers use (crossover well below 1 Hz).
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  # ---------------------------------------------------------------- CTL
+  - id: CTL-001
+    category: control
+    text: >-
+      Stanley lateral control using the EKF estimate shall keep the RMS
+      cross-track error on haul_nominal at or below 0.30 m (worst of seeds 0-4).
+    level: [sim]
+    scenario: haul_nominal
+    metric: stanley.ekf.haul_nominal.xte_rms_max
+    limit: {op: '<=', value: 0.30, unit: m}
+    rationale: >-
+      Comparable to the localization accuracy; a haul-road autonomy target of
+      decimetre-level tracking.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: CTL-002
+    category: control
+    text: >-
+      Pure Pursuit lateral control using the EKF estimate shall keep the RMS
+      cross-track error on haul_nominal at or below 0.50 m (worst of seeds 0-4).
+    level: [sim]
+    scenario: haul_nominal
+    metric: pure_pursuit.ekf.haul_nominal.xte_rms_max
+    limit: {op: '<=', value: 0.50, unit: m}
+    rationale: >-
+      Pure Pursuit cuts corners in proportion to lookahead and curvature, so
+      a looser limit than Stanley/MPC is set by design.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: CTL-003
+    category: control
+    text: >-
+      Linear MPC lateral control using the EKF estimate shall keep the RMS
+      cross-track error on haul_nominal at or below 0.30 m (worst of seeds 0-4).
+    level: [sim]
+    scenario: haul_nominal
+    metric: mpc.ekf.haul_nominal.xte_rms_max
+    limit: {op: '<=', value: 0.30, unit: m}
+    rationale: Same target as Stanley (CTL-001).
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: CTL-004
+    category: control
+    text: >-
+      The longitudinal PID with identified-model feed-forward shall keep the
+      RMS speed error at or below 0.5 m/s on every scenario and controller
+      using EKF feedback.
+    level: [sim]
+    scenario: figure8, lane_change, haul_nominal, haul_outage
+    metric: speed_rms_max
+    limit: {op: '<=', value: 0.5, unit: m/s}
+    rationale: About 5 % of the 10-12 m/s haul speed.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: CTL-005
+    category: control
+    text: >-
+      The linearized Stanley lateral loop at 10 m/s, built on the identified
+      steering-to-yaw-rate model, shall have a gain margin of at least 6 dB.
+    level: [unit, sim]
+    scenario: linear analysis
+    metric: margins.stanley.gm_db
+    limit: {op: '>=', value: 6.0, unit: dB}
+    rationale: Classical robustness target (factor 2 on loop gain).
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: CTL-006
+    category: control
+    text: >-
+      The linearized Stanley lateral loop at 10 m/s shall have a phase margin
+      of at least 45 deg.
+    level: [unit, sim]
+    scenario: linear analysis
+    metric: margins.stanley.pm_deg
+    limit: {op: '>=', value: 45.0, unit: deg}
+    rationale: Classical robustness target (well damped closed loop).
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d
+
+  - id: CTL-007
+    category: control
+    text: >-
+      With EKF feedback, the maximum cross-track error inside GNSS outage
+      windows on haul_outage shall be at most 1.5 m for every lateral
+      controller (seeds 0-4).
+    level: [sim]
+    scenario: haul_outage
+    metric: xte_max_outage_all_controllers
+    limit: {op: '<=', value: 1.5, unit: m}
+    rationale: Same lane allowance as LOC-005; checks the closed loop, not only the estimate.
+    set_on: '2026-12-14'
+    set_at_commit: 8a9708d

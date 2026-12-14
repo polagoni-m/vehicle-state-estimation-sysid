@@ -1,0 +1,9 @@
+# Problem reports: one entry per observed deviation, written after the run.
+# A FAIL is never fixed by changing a limit in vehicle_se.yaml; it gets a
+# report here with the evidence and the root cause (or the best hypothesis),
+# and the traceability matrix shows it next to the failing requirement.
+#
+# Fields: id, requirements, status (open | analysed | accepted), opened,
+# summary, evidence, root_cause, next_steps.
+
+reports: []

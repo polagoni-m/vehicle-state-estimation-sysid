@@ -6,4 +6,131 @@
 # Fields: id, requirements, status (open | analysed | accepted), opened,
 # summary, evidence, root_cause, next_steps.
 
-reports: []
+reports:
+  - id: PR-001
+    requirements: [LOC-010]
+    status: analysed
+    opened: '2026-12-14'
+    summary: >-
+      EKF GNSS NIS mean is 1.26, below the 1.5..2.5 band: the filter's GNSS
+      measurement noise is larger than the white part of the simulated error.
+    evidence: >-
+      results/localization.json haul_nominal: ekf.gnss_nis_mean = 1.261,
+      ukf.gnss_nis_mean = 1.261, nis_in_bounds = 0.432 over 2468 epochs
+      (25 seeds). Outlier handling is not involved: 1557/1557 multipath epochs
+      rejected, clean false-rejection rate 0.0008, 0 forced accepts.
+    root_cause: >-
+      The simulated GNSS error per axis is 0.40 m white noise plus a 0.15 m
+      first-order Gauss-Markov error (tau 30 s) (vse/sensors.py). The filter
+      uses R = 0.50^2 m^2 per axis (vse/estimators/model.py), deliberately
+      inflated to cover the correlated part. Total sensor variance is
+      0.40^2 + 0.15^2 = 0.1825 m^2, about 0.73 of R, so the expected NIS
+      before other effects is about 2 x 0.73 = 1.46. Two further effects lower
+      it: (1) the Gauss-Markov error changes slowly relative to the 10 Hz
+      updates, so the position estimate follows it and the innovation does
+      not contain it; (2) the 99 % chi-square gate removes the upper tail of
+      the clean innovations. The NIS is low because R was inflated to absorb
+      correlated noise, a known limitation of treating coloured noise as
+      white.
+    next_steps: >-
+      Model the GNSS error explicitly: augment the state with a 2-D
+      Gauss-Markov bias (tau 30 s) and set R to the white part (0.40 m). As an
+      alternative, measure the innovation autocorrelation and fit R from it
+      (covariance matching). Re-run LOC-008/009/010 together, because the
+      same change affects NEES.
+
+  - id: PR-002
+    requirements: [LOC-008, LOC-009]
+    status: analysed
+    opened: '2026-12-14'
+    summary: >-
+      Monte Carlo average NEES (EKF and UKF) is in the 95 % band at only 48 %
+      of epochs. It is mostly above the band: the filter is over-confident in
+      position because of the unmodelled correlated GNSS error.
+    evidence: >-
+      results/localization.json haul_nominal: ekf.nees_mean = 8.36 (7-state,
+      band 5.61..8.54), nees_in_bounds = 0.478, nees_above = 0.413,
+      nees_below = 0.109. Position-only NEES mean 3.76 against a 2-dof band
+      of 1.29..2.86 (in bounds 0.146). UKF is the same to 3 significant
+      figures (nees_mean 8.37, in bounds 0.478). Time series in
+      results/consistency/nees_*_haul_nominal.csv and results/plots/nees.png.
+    root_cause: >-
+      Both filters treat each GNSS fix as independent. With 10 fixes per second,
+      the position covariance shrinks as if the errors average out. The
+      0.15 m Gauss-Markov error (tau 30 s) is the same across about 300
+      consecutive fixes, so it does not average out, and the true position
+      error stays larger than P says. This is the opposite sign of PR-001:
+      the innovation looks small (NIS low) and the state error is
+      under-covered (NEES high). Both come from coloured measurement noise
+      modelled as white. EKF and UKF give the same result because the error
+      is in the noise model, not in the linearization: the motion model is
+      only mildly nonlinear at these yaw rates.
+    next_steps: >-
+      Same fix as PR-001 (Gauss-Markov GNSS bias states). Re-check NEES
+      afterwards. If the yaw/bias NEES is still high, add process noise for
+      sideslip at the rear axle.
+
+  - id: PR-003
+    requirements: [LOC-005, CTL-007]
+    status: analysed
+    opened: '2026-12-14'
+    summary: >-
+      Inside the 30 s GNSS outage, lateral position drift goes beyond the 1.5 m
+      lane allowance: EKF lateral error p99 is 2.27 m, and the closed-loop
+      cross-track error with EKF feedback reaches 1.53 m.
+    evidence: >-
+      results/localization.json haul_outage: ekf.lat_p95_outage = 1.57 m,
+      lat_p99_outage = 2.27 m, pos_max_outage = 3.07 m, cep95_outage = 1.77 m
+      (LOC-004 passes). Recovery after the outage is fine
+      (recovery_err_5s_max = 0.45 m). results/control.json /
+      control_runs.csv: xte max in outage with EKF feedback is 1.533 m
+      (Stanley), 1.528 m (Pure Pursuit), 1.516 m (MPC), so all three
+      controllers exceed the limit. With truth feedback the same scenario
+      gives 0.281 / 0.643 / 0.272 m.
+    root_cause: >-
+      In an outage the position comes from dead reckoning, so the lateral
+      error grows with the integrated heading error. Heading is not measured
+      directly; it is observable only through GNSS position changes while
+      moving. Its error at outage start (yaw RMSE 0.32 deg = 5.6 mrad on
+      haul_outage) at the haul speed (up to 12 m/s, vse/paths.py) gives
+      about 5.6e-3 x 12 x 30 = 2.0 m of lateral drift over a 30 s outage,
+      before any residual gyro-bias error. The controllers follow the
+      estimate correctly (truth-feedback xte is small), so CTL-007 fails
+      because of the estimate, not because of the control loop.
+    next_steps: >-
+      Reduce heading uncertainty before and during the outage: add a heading
+      aid (dual-antenna GNSS heading or magnetometer model), or a
+      non-holonomic / zero-lateral-velocity pseudo-measurement. A speed limit
+      during outages is an operational alternative, and the scenario would
+      need a requirement for it. Recheck LOC-005 and CTL-007 together.
+
+  - id: PR-004
+    requirements: [CTL-006]
+    status: analysed
+    opened: '2026-12-14'
+    summary: >-
+      The linearized Stanley loop at 10 m/s has 26.8 deg phase margin
+      (45 deg required). No value of the cross-track gain k in the sweep reaches
+      45 deg, because the heading-error term has a fixed unity gain.
+    evidence: >-
+      results/margins.json: stanley pm_deg = 26.8 at w = 2.03 rad/s, gm 7.9 dB
+      (CTL-005 passes); true plant pm 24.9 deg. Gain sweep: k = 0.2 / 0.4 /
+      0.6 / 0.8 / 1.0 / 1.5 gives PM 43.1 / 36.7 / 31.4 / 26.8 / 22.9 /
+      15.2 deg. Pure Pursuit (29.9 deg) and MPC (25.0 deg) also sit below
+      45 deg, but no requirement covers them.
+    root_cause: >-
+      The Stanley law delta = -e_psi - atan(k e_f / (v + k_soft)) applies a
+      heading gain of 1 + k L / (v + k_soft) (1.36 at k = 0.8). The first
+      term is fixed at 1, so lowering k only removes the smaller part. The
+      resulting crossover (2.03 rad/s) is close to the steering actuator
+      pole (1/tau = 4.5 rad/s identified, 4 rad/s true). The first-order
+      actuator lag (about atan(2.03 x 0.22) = 24 deg), the 50 ms
+      computation/hold delay (about 6 deg) and the yaw dynamics of a 60 t
+      vehicle together remove most of the phase. The limit was set as a
+      generic classical target before the loop was analysed.
+    next_steps: >-
+      Add the yaw-rate damping and steering-feedback terms of the extended
+      Stanley controller (k_d_yaw (r - r_ref), k_d_steer (delta_i -
+      delta_{i+1})), or scale the heading term below 1 at speed. Re-run the
+      margin analysis and the closed-loop runs (CTL-001, CTL-007) after
+      any change.

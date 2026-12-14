@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+pyyaml>=6.0
+pytest>=8.0
+osqp>=0.6
+control>=0.10
+matplotlib>=3.8

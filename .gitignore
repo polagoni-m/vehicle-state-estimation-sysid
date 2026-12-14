@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+logs/
+ros_compare/work/
+*.db3
+*.mcap

@@ -1,0 +1,33 @@
+{
+ "pytest": {
+  "tests": 68,
+  "failures": 6,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 62
+ },
+ "gtest": {
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 7
+ },
+ "pytest_by_level": {
+  "replay": {
+   "passed": 7,
+   "failed": 0,
+   "skipped": 0
+  },
+  "sim": {
+   "passed": 17,
+   "failed": 6,
+   "skipped": 0
+  },
+  "unit": {
+   "passed": 38,
+   "failed": 0,
+   "skipped": 0
+  }
+ }
+}

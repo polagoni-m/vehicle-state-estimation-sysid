@@ -1,0 +1,207 @@
+{
+ "seeds": 25,
+ "convergence_excluded_s": 10.0,
+ "nees_grid_hz": 1.0,
+ "outlier_min_offset_m": 4.0,
+ "outages": [
+  [
+   60.0,
+   80.0
+  ],
+  [
+   150.0,
+   180.0
+  ]
+ ],
+ "haul_nominal": {
+  "n_runs": 25,
+  "ekf": {
+   "pos_rmse_mean": 0.2533250530742428,
+   "pos_rmse_max": 0.2936632918067809,
+   "yaw_rmse_deg_mean": 0.2901435166693921,
+   "v_rmse_mean": 0.022644880705585065,
+   "cep50": 0.21319748194618449,
+   "cep95": 0.4379318914308737,
+   "lat_p95": 0.37860132330728313,
+   "lat_p99": 0.4965731209430823,
+   "us_per_step_mean": 34.490054552535334,
+   "outliers": 1557,
+   "outliers_rejected": 1557,
+   "outlier_rejection_rate": 1.0,
+   "clean_false_rejection_rate": 0.0007662468272592309,
+   "forced_accepts": 0,
+   "gnss_nis_mean": 1.2608006471025828,
+   "bg_err_end_rms": 0.0001254822378978377,
+   "s_err_end_rms": 0.0004248119169834537,
+   "nees_mean": 8.363044144979426,
+   "nees_bounds": [
+    5.610474269931688,
+    8.540945165040162
+   ],
+   "nees_in_bounds": 0.4777327935222672,
+   "nees_above": 0.41295546558704455,
+   "nees_below": 0.10931174089068826,
+   "nees_pos_mean": 3.7572507940339315,
+   "nees_pos_bounds": [
+    1.2942945478263461,
+    2.8568078075002568
+   ],
+   "nees_pos_in_bounds": 0.145748987854251,
+   "nis_epochs": 2468,
+   "nis_in_bounds": 0.4319286871961102
+  },
+  "ukf": {
+   "pos_rmse_mean": 0.2533261859229248,
+   "pos_rmse_max": 0.29370481027777157,
+   "yaw_rmse_deg_mean": 0.29013829694786075,
+   "v_rmse_mean": 0.022658135007423988,
+   "cep50": 0.21319489896453359,
+   "cep95": 0.43792989092382734,
+   "lat_p95": 0.37859210077526095,
+   "lat_p99": 0.49656390284448654,
+   "us_per_step_mean": 88.03449100708785,
+   "outliers": 1557,
+   "outliers_rejected": 1557,
+   "outlier_rejection_rate": 1.0,
+   "clean_false_rejection_rate": 0.0007662468272592309,
+   "forced_accepts": 0,
+   "gnss_nis_mean": 1.2608027712394994,
+   "bg_err_end_rms": 0.000125481871689447,
+   "s_err_end_rms": 0.0004339979965043046,
+   "nees_mean": 8.371209952592544,
+   "nees_bounds": [
+    5.610474269931688,
+    8.540945165040162
+   ],
+   "nees_in_bounds": 0.4777327935222672,
+   "nees_above": 0.41295546558704455,
+   "nees_below": 0.10931174089068826,
+   "nees_pos_mean": 3.757313322158907,
+   "nees_pos_bounds": [
+    1.2942945478263461,
+    2.8568078075002568
+   ],
+   "nees_pos_in_bounds": 0.145748987854251,
+   "nis_epochs": 2468,
+   "nis_in_bounds": 0.4319286871961102
+  },
+  "dr": {
+   "pos_rmse_mean": 85.62517211033656,
+   "pos_rmse_max": 216.14097965688885,
+   "yaw_rmse_deg_mean": 30.36224677414717,
+   "v_rmse_mean": 0.17367139960279324,
+   "cep50": 52.81187733500854,
+   "cep95": 217.75078217474064,
+   "lat_p95": 152.47655938638724,
+   "lat_p99": 268.90210610095187,
+   "us_per_step_mean": 7.910415993457455
+  },
+  "ekf_over_dr_rmse_ratio": 0.002958534819034387
+ },
+ "haul_outage": {
+  "n_runs": 25,
+  "ekf": {
+   "pos_rmse_mean": 0.46026235733907805,
+   "pos_rmse_max": 0.7742151355042738,
+   "yaw_rmse_deg_mean": 0.31838482345139135,
+   "v_rmse_mean": 0.02267672074079628,
+   "cep50": 0.23165113662474776,
+   "cep95": 1.0498047037612759,
+   "lat_p95": 0.8557500886936044,
+   "lat_p99": 1.5802294423827095,
+   "us_per_step_mean": 34.16868022120104,
+   "pos_rmse_outage": 0.9286755664121209,
+   "cep50_outage": 0.6304047161752714,
+   "cep95_outage": 1.7675703061051362,
+   "lat_p95_outage": 1.5734217700156636,
+   "lat_p99_outage": 2.2728727600588283,
+   "pos_max_outage": 3.0672651676586167,
+   "recovery_err_5s_max": 0.4517777238095558,
+   "outliers": 1259,
+   "outliers_rejected": 1259,
+   "outlier_rejection_rate": 1.0,
+   "clean_false_rejection_rate": 0.0007533554053250332,
+   "forced_accepts": 0,
+   "gnss_nis_mean": 1.259410324716281,
+   "bg_err_end_rms": 0.00012453863451024013,
+   "s_err_end_rms": 0.0003392003362650907,
+   "nees_mean": 7.719335327860351,
+   "nees_bounds": [
+    5.610474269931688,
+    8.540945165040162
+   ],
+   "nees_in_bounds": 0.4534412955465587,
+   "nees_above": 0.3441295546558704,
+   "nees_below": 0.20242914979757085,
+   "nees_pos_mean": 3.13744082702507,
+   "nees_pos_bounds": [
+    1.2942945478263461,
+    2.8568078075002568
+   ],
+   "nees_pos_in_bounds": 0.2834008097165992,
+   "nis_epochs": 1968,
+   "nis_in_bounds": 0.4263211382113821
+  },
+  "ukf": {
+   "pos_rmse_mean": 0.4601116749674163,
+   "pos_rmse_max": 0.7740309575856862,
+   "yaw_rmse_deg_mean": 0.31836516657433356,
+   "v_rmse_mean": 0.022691564021010246,
+   "cep50": 0.2316593211340853,
+   "cep95": 1.0493125704524364,
+   "lat_p95": 0.855569025214469,
+   "lat_p99": 1.5798355821749217,
+   "us_per_step_mean": 86.84534658150946,
+   "pos_rmse_outage": 0.928299310685888,
+   "cep50_outage": 0.6301478547506304,
+   "cep95_outage": 1.7663789628423578,
+   "lat_p95_outage": 1.5730602295288358,
+   "lat_p99_outage": 2.2726608553789753,
+   "pos_max_outage": 3.0672882916970665,
+   "recovery_err_5s_max": 0.45161750938606315,
+   "outliers": 1259,
+   "outliers_rejected": 1259,
+   "outlier_rejection_rate": 1.0,
+   "clean_false_rejection_rate": 0.0007533554053250332,
+   "forced_accepts": 0,
+   "gnss_nis_mean": 1.2594083756889618,
+   "bg_err_end_rms": 0.00012454191464502529,
+   "s_err_end_rms": 0.00034965940938094087,
+   "nees_mean": 7.7276014539508395,
+   "nees_bounds": [
+    5.610474269931688,
+    8.540945165040162
+   ],
+   "nees_in_bounds": 0.44534412955465585,
+   "nees_above": 0.3522267206477733,
+   "nees_below": 0.20242914979757085,
+   "nees_pos_mean": 3.1372506103876474,
+   "nees_pos_bounds": [
+    1.2942945478263461,
+    2.8568078075002568
+   ],
+   "nees_pos_in_bounds": 0.2834008097165992,
+   "nis_epochs": 1968,
+   "nis_in_bounds": 0.4263211382113821
+  },
+  "dr": {
+   "pos_rmse_mean": 85.62517211033656,
+   "pos_rmse_max": 216.14097965688885,
+   "yaw_rmse_deg_mean": 30.36224677414717,
+   "v_rmse_mean": 0.17367139960279324,
+   "cep50": 52.81187733500854,
+   "cep95": 217.75078217474064,
+   "lat_p95": 152.47655938638724,
+   "lat_p99": 268.90210610095187,
+   "us_per_step_mean": 6.996131055378104,
+   "pos_rmse_outage": 86.6603027293563,
+   "cep50_outage": 49.98236100610417,
+   "cep95_outage": 173.3953212458038,
+   "lat_p95_outage": 127.64006331655034,
+   "lat_p99_outage": 226.76625746168907,
+   "pos_max_outage": 291.1204528049745,
+   "recovery_err_5s_max": 313.02754630368236
+  },
+  "ekf_over_dr_rmse_ratio": 0.005375315996398631
+ }
+}

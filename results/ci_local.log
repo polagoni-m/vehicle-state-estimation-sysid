@@ -1,0 +1,483 @@
+=== [17:35:34] build C++ (cmake)
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/mayank/ws/vehicle-state-estimation-sysid/build/cpp
+[ 42%] Built target vse_ekf
+[ 71%] Built target ekf_replay
+[100%] Built target test_ekf
+    ok
+=== [17:35:34] gtest
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 7 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from EkfModel
+[ RUN      ] EkfModel.WrapMatchesFloorModulo
+[       OK ] EkfModel.WrapMatchesFloorModulo (0 ms)
+[ RUN      ] EkfModel.JacobianMatchesFiniteDifference
+[       OK ] EkfModel.JacobianMatchesFiniteDifference (0 ms)
+[ RUN      ] EkfModel.CovarianceStaysSymmetricPositiveDefinite
+[       OK ] EkfModel.CovarianceStaysSymmetricPositiveDefinite (0 ms)
+[----------] 3 tests from EkfModel (0 ms total)
+
+[----------] 3 tests from EkfGating
+[ RUN      ] EkfGating.RejectsMultipathJump
+[       OK ] EkfGating.RejectsMultipathJump (0 ms)
+[ RUN      ] EkfGating.AcceptsConsistentFix
+[       OK ] EkfGating.AcceptsConsistentFix (0 ms)
+[ RUN      ] EkfGating.ForcesAcceptAfterConsecutiveRejects
+[       OK ] EkfGating.ForcesAcceptAfterConsecutiveRejects (0 ms)
+[----------] 3 tests from EkfGating (0 ms total)
+
+[----------] 1 test from EkfMatchesPython
+[ RUN      ] EkfMatchesPython.FixtureWithinTolerance
+[       OK ] EkfMatchesPython.FixtureWithinTolerance (5 ms)
+[----------] 1 test from EkfMatchesPython (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 3 test suites ran. (6 ms total)
+[  PASSED  ] 7 tests.
+    ok
+=== [17:35:34] system identification
+{
+ "bicycle": {
+  "Cf": 1672133.1719932135,
+  "Cr": 1921280.8125776823,
+  "tau_steer": 0.22052565831605994,
+  "Cf_rel_err": 0.07103712667043696,
+  "Cr_rel_err": 0.039359593711158845,
+  "fit_train_r_pct": 93.93752502591768,
+  "fit_val_r_pct": 94.74823161826953
+ },
+ "kinematic": {
+  "tau_steer": 0.45158424410152687,
+  "fit_train_pct": 86.48123303023728,
+  "fit_val_pct": 84.91442591856537
+ },
+ "arx_fit": [
+  93.45858231792903,
+  86.01482724955291
+ ],
+ "steer_yaw": {
+  "model": "dynamic bicycle + 1st-order actuator (output-error LS)",
+  "fit_train_pct": 93.93752502591768,
+  "fit_val_pct": 94.74823161826953,
+  "freq_mag_rms_err_db": 0.34362447497889786,
+  "freq_phase_rms_err_deg": 1.4239669904924042,
+  "freq_points_in_band": 38,
+  "freq_band_hz": [
+   0.0390625,
+   0.76171875
+  ]
+ },
+ "throttle": {
+  "K": 34.014580445160284,
+  "tau": 23.469846987566072,
+  "theta": 0.75,
+  "fit_train_pct": 90.51105117306334,
+  "fit_val_pct": 92.64822653729009,
+  "K_linearized_sim": 34.547954570252514,
+  "tau_linearized_sim": 23.031969713501677
+ }
+}
+    ok
+=== [17:35:39] localization Monte Carlo (25 seeds)
+haul_nominal
+  ekf {'pos_rmse_mean': 0.2533, 'pos_rmse_max': 0.2937, 'yaw_rmse_deg_mean': 0.2901, 'v_rmse_mean': 0.0226, 'cep50': 0.2132, 'cep95': 0.4379, 'lat_p95': 0.3786, 'lat_p99': 0.4966, 'us_per_step_mean': 34.4901, 'outliers': 1557, 'outliers_rejected': 1557, 'outlier_rejection_rate': 1.0, 'clean_false_rejection_rate': 0.0008, 'forced_accepts': 0, 'gnss_nis_mean': 1.2608, 'bg_err_end_rms': 0.0001, 's_err_end_rms': 0.0004, 'nees_mean': 8.363, 'nees_in_bounds': 0.4777, 'nees_above': 0.413, 'nees_below': 0.1093, 'nees_pos_mean': 3.7573, 'nees_pos_in_bounds': 0.1457, 'nis_epochs': 2468, 'nis_in_bounds': 0.4319}
+  ukf {'pos_rmse_mean': 0.2533, 'pos_rmse_max': 0.2937, 'yaw_rmse_deg_mean': 0.2901, 'v_rmse_mean': 0.0227, 'cep50': 0.2132, 'cep95': 0.4379, 'lat_p95': 0.3786, 'lat_p99': 0.4966, 'us_per_step_mean': 88.0345, 'outliers': 1557, 'outliers_rejected': 1557, 'outlier_rejection_rate': 1.0, 'clean_false_rejection_rate': 0.0008, 'forced_accepts': 0, 'gnss_nis_mean': 1.2608, 'bg_err_end_rms': 0.0001, 's_err_end_rms': 0.0004, 'nees_mean': 8.3712, 'nees_in_bounds': 0.4777, 'nees_above': 0.413, 'nees_below': 0.1093, 'nees_pos_mean': 3.7573, 'nees_pos_in_bounds': 0.1457, 'nis_epochs': 2468, 'nis_in_bounds': 0.4319}
+  dr {'pos_rmse_mean': 85.6252, 'pos_rmse_max': 216.141, 'yaw_rmse_deg_mean': 30.3622, 'v_rmse_mean': 0.1737, 'cep50': 52.8119, 'cep95': 217.7508, 'lat_p95': 152.4766, 'lat_p99': 268.9021, 'us_per_step_mean': 7.9104}
+haul_outage
+  ekf {'pos_rmse_mean': 0.4603, 'pos_rmse_max': 0.7742, 'yaw_rmse_deg_mean': 0.3184, 'v_rmse_mean': 0.0227, 'cep50': 0.2317, 'cep95': 1.0498, 'lat_p95': 0.8558, 'lat_p99': 1.5802, 'us_per_step_mean': 34.1687, 'pos_rmse_outage': 0.9287, 'cep50_outage': 0.6304, 'cep95_outage': 1.7676, 'lat_p95_outage': 1.5734, 'lat_p99_outage': 2.2729, 'pos_max_outage': 3.0673, 'recovery_err_5s_max': 0.4518, 'outliers': 1259, 'outliers_rejected': 1259, 'outlier_rejection_rate': 1.0, 'clean_false_rejection_rate': 0.0008, 'forced_accepts': 0, 'gnss_nis_mean': 1.2594, 'bg_err_end_rms': 0.0001, 's_err_end_rms': 0.0003, 'nees_mean': 7.7193, 'nees_in_bounds': 0.4534, 'nees_above': 0.3441, 'nees_below': 0.2024, 'nees_pos_mean': 3.1374, 'nees_pos_in_bounds': 0.2834, 'nis_epochs': 1968, 'nis_in_bounds': 0.4263}
+  ukf {'pos_rmse_mean': 0.4601, 'pos_rmse_max': 0.774, 'yaw_rmse_deg_mean': 0.3184, 'v_rmse_mean': 0.0227, 'cep50': 0.2317, 'cep95': 1.0493, 'lat_p95': 0.8556, 'lat_p99': 1.5798, 'us_per_step_mean': 86.8453, 'pos_rmse_outage': 0.9283, 'cep50_outage': 0.6301, 'cep95_outage': 1.7664, 'lat_p95_outage': 1.5731, 'lat_p99_outage': 2.2727, 'pos_max_outage': 3.0673, 'recovery_err_5s_max': 0.4516, 'outliers': 1259, 'outliers_rejected': 1259, 'outlier_rejection_rate': 1.0, 'clean_false_rejection_rate': 0.0008, 'forced_accepts': 0, 'gnss_nis_mean': 1.2594, 'bg_err_end_rms': 0.0001, 's_err_end_rms': 0.0003, 'nees_mean': 7.7276, 'nees_in_bounds': 0.4453, 'nees_above': 0.3522, 'nees_below': 0.2024, 'nees_pos_mean': 3.1373, 'nees_pos_in_bounds': 0.2834, 'nis_epochs': 1968, 'nis_in_bounds': 0.4263}
+  dr {'pos_rmse_mean': 85.6252, 'pos_rmse_max': 216.141, 'yaw_rmse_deg_mean': 30.3622, 'v_rmse_mean': 0.1737, 'cep50': 52.8119, 'cep95': 217.7508, 'lat_p95': 152.4766, 'lat_p99': 268.9021, 'us_per_step_mean': 6.9961, 'pos_rmse_outage': 86.6603, 'cep50_outage': 49.9824, 'cep95_outage': 173.3953, 'lat_p95_outage': 127.6401, 'lat_p99_outage': 226.7663, 'pos_max_outage': 291.1205, 'recovery_err_5s_max': 313.0275}
+    ok
+=== [17:36:28] closed-loop control + margins
+/home/mayank/ws/vehicle-state-estimation-sysid/.venv/lib/python3.12/site-packages/scipy/signal/_filter_design.py:1234: BadCoefficients: Badly conditioned filter coefficients (numerator): the results may be meaningless
+  b, a = normalize(b, a)
+stanley ekf {'figure8': {'xte_rms_mean': 0.369, 'xte_rms_max': 0.369, 'xte_max': 0.726, 'heading_rms_deg_mean': 1.326, 'speed_rms_max': 0.057}, 'lane_change': {'xte_rms_mean': 0.221, 'xte_rms_max': 0.221, 'xte_max': 0.636, 'heading_rms_deg_mean': 0.986, 'speed_rms_max': 0.053}, 'haul_nominal': {'xte_rms_mean': 0.216, 'xte_rms_max': 0.224, 'xte_max': 1.084, 'heading_rms_deg_mean': 0.746, 'speed_rms_max': 0.206}, 'haul_outage': {'xte_rms_mean': 0.328, 'xte_rms_max': 0.468, 'xte_max': 1.55, 'heading_rms_deg_mean': 0.821, 'speed_rms_max': 0.205, 'xte_max_outage': 1.533}}
+stanley truth {'figure8': {'xte_rms_mean': 0.03, 'xte_rms_max': 0.03, 'xte_max': 0.12, 'heading_rms_deg_mean': 1.036, 'speed_rms_max': 0.058}, 'lane_change': {'xte_rms_mean': 0.086, 'xte_rms_max': 0.086, 'xte_max': 0.229, 'heading_rms_deg_mean': 0.584, 'speed_rms_max': 0.023}, 'haul_nominal': {'xte_rms_mean': 0.083, 'xte_rms_max': 0.083, 'xte_max': 0.289, 'heading_rms_deg_mean': 0.655, 'speed_rms_max': 0.207}, 'haul_outage': {'xte_rms_mean': 0.083, 'xte_rms_max': 0.083, 'xte_max': 0.289, 'heading_rms_deg_mean': 0.655, 'speed_rms_max': 0.207, 'xte_max_outage': 0.281}}
+pure_pursuit ekf {'figure8': {'xte_rms_mean': 0.307, 'xte_rms_max': 0.307, 'xte_max': 0.722, 'heading_rms_deg_mean': 1.393, 'speed_rms_max': 0.057}, 'lane_change': {'xte_rms_mean': 0.316, 'xte_rms_max': 0.316, 'xte_max': 0.711, 'heading_rms_deg_mean': 1.295, 'speed_rms_max': 0.062}, 'haul_nominal': {'xte_rms_mean': 0.288, 'xte_rms_max': 0.31, 'xte_max': 1.42, 'heading_rms_deg_mean': 0.991, 'speed_rms_max': 0.208}, 'haul_outage': {'xte_rms_mean': 0.393, 'xte_rms_max': 0.531, 'xte_max': 1.552, 'heading_rms_deg_mean': 1.06, 'speed_rms_max': 0.206, 'xte_max_outage': 1.528}}
+pure_pursuit truth {'figure8': {'xte_rms_mean': 0.313, 'xte_rms_max': 0.313, 'xte_max': 0.477, 'heading_rms_deg_mean': 1.112, 'speed_rms_max': 0.058}, 'lane_change': {'xte_rms_mean': 0.211, 'xte_rms_max': 0.211, 'xte_max': 0.503, 'heading_rms_deg_mean': 0.916, 'speed_rms_max': 0.022}, 'haul_nominal': {'xte_rms_mean': 0.172, 'xte_rms_max': 0.172, 'xte_max': 0.716, 'heading_rms_deg_mean': 0.801, 'speed_rms_max': 0.204}, 'haul_outage': {'xte_rms_mean': 0.172, 'xte_rms_max': 0.172, 'xte_max': 0.716, 'heading_rms_deg_mean': 0.801, 'speed_rms_max': 0.204, 'xte_max_outage': 0.643}}
+mpc ekf {'figure8': {'xte_rms_mean': 0.238, 'xte_rms_max': 0.238, 'xte_max': 0.563, 'heading_rms_deg_mean': 1.378, 'speed_rms_max': 0.057, 'mpc_solve_ms_mean': 1.048, 'mpc_solve_ms_p99': 2.191}, 'lane_change': {'xte_rms_mean': 0.256, 'xte_rms_max': 0.256, 'xte_max': 0.772, 'heading_rms_deg_mean': 1.491, 'speed_rms_max': 0.039, 'mpc_solve_ms_mean': 1.095, 'mpc_solve_ms_p99': 2.384}, 'haul_nominal': {'xte_rms_mean': 0.214, 'xte_rms_max': 0.228, 'xte_max': 0.956, 'heading_rms_deg_mean': 0.897, 'speed_rms_max': 0.206, 'mpc_solve_ms_mean': 1.482, 'mpc_solve_ms_p99': 7.682}, 'haul_outage': {'xte_rms_mean': 0.334, 'xte_rms_max': 0.479, 'xte_max': 1.533, 'heading_rms_deg_mean': 1.018, 'speed_rms_max': 0.203, 'xte_max_outage': 1.516, 'mpc_solve_ms_mean': 1.502, 'mpc_solve_ms_p99': 9.794}}
+mpc truth {'figure8': {'xte_rms_mean': 0.107, 'xte_rms_max': 0.107, 'xte_max': 0.209, 'heading_rms_deg_mean': 1.053, 'speed_rms_max': 0.058, 'mpc_solve_ms_mean': 1.104, 'mpc_solve_ms_p99': 2.643}, 'lane_change': {'xte_rms_mean': 0.096, 'xte_rms_max': 0.096, 'xte_max': 0.266, 'heading_rms_deg_mean': 0.794, 'speed_rms_max': 0.023, 'mpc_solve_ms_mean': 0.994, 'mpc_solve_ms_p99': 2.387}, 'haul_nominal': {'xte_rms_mean': 0.066, 'xte_rms_max': 0.066, 'xte_max': 0.367, 'heading_rms_deg_mean': 0.678, 'speed_rms_max': 0.207, 'mpc_solve_ms_mean': 1.412, 'mpc_solve_ms_p99': 3.94}, 'haul_outage': {'xte_rms_mean': 0.066, 'xte_rms_max': 0.066, 'xte_max': 0.367, 'heading_rms_deg_mean': 0.678, 'speed_rms_max': 0.207, 'xte_max_outage': 0.272, 'mpc_solve_ms_mean': 1.317, 'mpc_solve_ms_p99': 4.167}}
+{'stanley': {'gm_db': 7.880981474109442, 'pm_deg': 26.812721736908117, 'closed_loop_stable': True}, 'pure_pursuit': {'gm_db': 13.712086692712834, 'pm_deg': 29.924207094428738, 'closed_loop_stable': True}, 'mpc': {'gm_db': 28.744113092276542, 'pm_deg': 24.989776125133545, 'closed_loop_stable': True}}
+speed_rms_max 0.20810793208069464 xte_max_outage 1.5326944899591979
+    ok
+=== [17:37:47] C++ vs Python + runtime
+{
+ "max_abs_diff": 2.842170943040401e-14,
+ "cpp_ekf_step_us_mean": 0.25825,
+ "python_ekf_step_us_mean": 23.154465203675773,
+ "python_ukf_step_us_mean": 56.53717655191231
+}
+    ok
+=== [17:38:01] robot_localization haul_outage_s0
+wrote 40584 messages to /home/mayank/ws/vehicle-state-estimation-sysid/ros_compare/work/haul_outage_s0/bag
+12835 /home/mayank/ws/vehicle-state-estimation-sysid/ros_compare/work/haul_outage_s0/rl_odom.csv
+    ok
+=== [17:39:19] robot_localization haul_nominal_s0
+wrote 41084 messages to /home/mayank/ws/vehicle-state-estimation-sysid/ros_compare/work/haul_nominal_s0/bag
+12835 /home/mayank/ws/vehicle-state-estimation-sysid/ros_compare/work/haul_nominal_s0/rl_odom.csv
+    ok
+=== [17:40:39] robot_localization compare
+haul_outage_s0 robot_localization {'pos_rmse': 4.119, 'yaw_rmse_deg': 1.071, 'cep50': 0.468, 'cep95': 10.062, 'lat_p95': 9.309, 'lat_p99': 13.26, 'pos_max': 14.414, 'pos_rmse_outage': 3.772, 'cep95_outage': 7.005, 'lat_p99_outage': 6.734}
+haul_outage_s0 ekf {'pos_rmse': 0.344, 'yaw_rmse_deg': 0.295, 'cep50': 0.201, 'cep95': 0.812, 'lat_p95': 0.493, 'lat_p99': 0.993, 'pos_max': 1.291, 'pos_rmse_outage': 0.645, 'cep95_outage': 1.052, 'lat_p99_outage': 1.177}
+haul_outage_s0 ukf {'pos_rmse': 0.344, 'yaw_rmse_deg': 0.295, 'cep50': 0.201, 'cep95': 0.812, 'lat_p95': 0.493, 'lat_p99': 0.993, 'pos_max': 1.291, 'pos_rmse_outage': 0.645, 'cep95_outage': 1.052, 'lat_p99_outage': 1.177}
+haul_outage_s0 dr {'pos_rmse': 36.661, 'yaw_rmse_deg': 11.491, 'cep50': 33.597, 'cep95': 62.754, 'lat_p95': 35.718, 'lat_p99': 48.924, 'pos_max': 64.468, 'pos_rmse_outage': 29.798, 'cep95_outage': 40.812, 'lat_p99_outage': 31.462}
+haul_nominal_s0 robot_localization {'pos_rmse': 0.366, 'yaw_rmse_deg': 0.513, 'cep50': 0.34, 'cep95': 0.577, 'lat_p95': 0.347, 'lat_p99': 0.447, 'pos_max': 0.747}
+haul_nominal_s0 ekf {'pos_rmse': 0.224, 'yaw_rmse_deg': 0.273, 'cep50': 0.188, 'cep95': 0.402, 'lat_p95': 0.322, 'lat_p99': 0.381, 'pos_max': 0.586}
+haul_nominal_s0 ukf {'pos_rmse': 0.224, 'yaw_rmse_deg': 0.273, 'cep50': 0.188, 'cep95': 0.402, 'lat_p95': 0.322, 'lat_p99': 0.381, 'pos_max': 0.586}
+haul_nominal_s0 dr {'pos_rmse': 36.66, 'yaw_rmse_deg': 11.491, 'cep50': 33.597, 'cep95': 62.754, 'lat_p95': 35.713, 'lat_p99': 48.924, 'pos_max': 64.468}
+    ok
+=== [17:40:44] pytest (unit / sim / replay)
+............F..FFF..........FF......................................     [100%]
+=================================== FAILURES ===================================
+________________________ test_sim_requirement[LOC-005] _________________________
+
+rid = 'LOC-005', check_req = <function check_req.<locals>.run at 0x702e40a7be20>
+
+    @pytest.mark.parametrize('rid', [pytest.param(r, marks=pytest.mark.req(r)) for r in SIM_IDS])
+    def test_sim_requirement(rid, check_req):
+        fname, prefix = SOURCES[rid]
+        data = load_result(fname)
+        metric = REQS[rid]['metric']
+        if metric.startswith('margins.'):
+            metric = metric[len('margins.'):]
+        node = dig(data, prefix) if prefix else data
+        value = dig(node, metric)
+>       check_req(rid, value, f'results/{fname}' + (f' [{prefix}]' if prefix else ''))
+
+tests/sim/test_requirements_sim.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rid = 'LOC-005', value = 2.2728727600588283
+source = 'results/localization.json [haul_outage]'
+
+    def run(rid, value, source):
+        r = reqs[rid]
+        ok = vreq.check(value, r['limit'])
+        evidence(rid, r['metric'], value, vreq.describe(r['limit']), ok, source)
+>       assert ok, f'{rid}: {r["metric"]} = {value!r} violates {vreq.describe(r["limit"])}'
+E       AssertionError: LOC-005: ekf.lat_p99_outage = 2.2728727600588283 violates <= 1.5 m
+E       assert False
+
+tests/conftest.py:38: AssertionError
+________________________ test_sim_requirement[LOC-008] _________________________
+
+rid = 'LOC-008', check_req = <function check_req.<locals>.run at 0x702e40a7bd80>
+
+    @pytest.mark.parametrize('rid', [pytest.param(r, marks=pytest.mark.req(r)) for r in SIM_IDS])
+    def test_sim_requirement(rid, check_req):
+        fname, prefix = SOURCES[rid]
+        data = load_result(fname)
+        metric = REQS[rid]['metric']
+        if metric.startswith('margins.'):
+            metric = metric[len('margins.'):]
+        node = dig(data, prefix) if prefix else data
+        value = dig(node, metric)
+>       check_req(rid, value, f'results/{fname}' + (f' [{prefix}]' if prefix else ''))
+
+tests/sim/test_requirements_sim.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rid = 'LOC-008', value = 0.4777327935222672
+source = 'results/localization.json [haul_nominal]'
+
+    def run(rid, value, source):
+        r = reqs[rid]
+        ok = vreq.check(value, r['limit'])
+        evidence(rid, r['metric'], value, vreq.describe(r['limit']), ok, source)
+>       assert ok, f'{rid}: {r["metric"]} = {value!r} violates {vreq.describe(r["limit"])}'
+E       AssertionError: LOC-008: ekf.nees_in_bounds = 0.4777327935222672 violates >= 0.9
+E       assert False
+
+tests/conftest.py:38: AssertionError
+________________________ test_sim_requirement[LOC-009] _________________________
+
+rid = 'LOC-009', check_req = <function check_req.<locals>.run at 0x702e408a4900>
+
+    @pytest.mark.parametrize('rid', [pytest.param(r, marks=pytest.mark.req(r)) for r in SIM_IDS])
+    def test_sim_requirement(rid, check_req):
+        fname, prefix = SOURCES[rid]
+        data = load_result(fname)
+        metric = REQS[rid]['metric']
+        if metric.startswith('margins.'):
+            metric = metric[len('margins.'):]
+        node = dig(data, prefix) if prefix else data
+        value = dig(node, metric)
+>       check_req(rid, value, f'results/{fname}' + (f' [{prefix}]' if prefix else ''))
+
+tests/sim/test_requirements_sim.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rid = 'LOC-009', value = 0.4777327935222672
+source = 'results/localization.json [haul_nominal]'
+
+    def run(rid, value, source):
+        r = reqs[rid]
+        ok = vreq.check(value, r['limit'])
+        evidence(rid, r['metric'], value, vreq.describe(r['limit']), ok, source)
+>       assert ok, f'{rid}: {r["metric"]} = {value!r} violates {vreq.describe(r["limit"])}'
+E       AssertionError: LOC-009: ukf.nees_in_bounds = 0.4777327935222672 violates >= 0.9
+E       assert False
+
+tests/conftest.py:38: AssertionError
+________________________ test_sim_requirement[LOC-010] _________________________
+
+rid = 'LOC-010', check_req = <function check_req.<locals>.run at 0x702e408a5080>
+
+    @pytest.mark.parametrize('rid', [pytest.param(r, marks=pytest.mark.req(r)) for r in SIM_IDS])
+    def test_sim_requirement(rid, check_req):
+        fname, prefix = SOURCES[rid]
+        data = load_result(fname)
+        metric = REQS[rid]['metric']
+        if metric.startswith('margins.'):
+            metric = metric[len('margins.'):]
+        node = dig(data, prefix) if prefix else data
+        value = dig(node, metric)
+>       check_req(rid, value, f'results/{fname}' + (f' [{prefix}]' if prefix else ''))
+
+tests/sim/test_requirements_sim.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rid = 'LOC-010', value = 1.2608006471025828
+source = 'results/localization.json [haul_nominal]'
+
+    def run(rid, value, source):
+        r = reqs[rid]
+        ok = vreq.check(value, r['limit'])
+        evidence(rid, r['metric'], value, vreq.describe(r['limit']), ok, source)
+>       assert ok, f'{rid}: {r["metric"]} = {value!r} violates {vreq.describe(r["limit"])}'
+E       AssertionError: LOC-010: ekf.gnss_nis_mean = 1.2608006471025828 violates 1.5..2.5
+E       assert False
+
+tests/conftest.py:38: AssertionError
+________________________ test_sim_requirement[CTL-006] _________________________
+
+rid = 'CTL-006', check_req = <function check_req.<locals>.run at 0x702e408a4400>
+
+    @pytest.mark.parametrize('rid', [pytest.param(r, marks=pytest.mark.req(r)) for r in SIM_IDS])
+    def test_sim_requirement(rid, check_req):
+        fname, prefix = SOURCES[rid]
+        data = load_result(fname)
+        metric = REQS[rid]['metric']
+        if metric.startswith('margins.'):
+            metric = metric[len('margins.'):]
+        node = dig(data, prefix) if prefix else data
+        value = dig(node, metric)
+>       check_req(rid, value, f'results/{fname}' + (f' [{prefix}]' if prefix else ''))
+
+tests/sim/test_requirements_sim.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rid = 'CTL-006', value = 26.812721736908117, source = 'results/margins.json'
+
+    def run(rid, value, source):
+        r = reqs[rid]
+        ok = vreq.check(value, r['limit'])
+        evidence(rid, r['metric'], value, vreq.describe(r['limit']), ok, source)
+>       assert ok, f'{rid}: {r["metric"]} = {value!r} violates {vreq.describe(r["limit"])}'
+E       AssertionError: CTL-006: margins.stanley.pm_deg = 26.812721736908117 violates >= 45 deg
+E       assert False
+
+tests/conftest.py:38: AssertionError
+________________________ test_sim_requirement[CTL-007] _________________________
+
+rid = 'CTL-007', check_req = <function check_req.<locals>.run at 0x702e408a5bc0>
+
+    @pytest.mark.parametrize('rid', [pytest.param(r, marks=pytest.mark.req(r)) for r in SIM_IDS])
+    def test_sim_requirement(rid, check_req):
+        fname, prefix = SOURCES[rid]
+        data = load_result(fname)
+        metric = REQS[rid]['metric']
+        if metric.startswith('margins.'):
+            metric = metric[len('margins.'):]
+        node = dig(data, prefix) if prefix else data
+        value = dig(node, metric)
+>       check_req(rid, value, f'results/{fname}' + (f' [{prefix}]' if prefix else ''))
+
+tests/sim/test_requirements_sim.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rid = 'CTL-007', value = 1.5326944899591979, source = 'results/control.json'
+
+    def run(rid, value, source):
+        r = reqs[rid]
+        ok = vreq.check(value, r['limit'])
+        evidence(rid, r['metric'], value, vreq.describe(r['limit']), ok, source)
+>       assert ok, f'{rid}: {r["metric"]} = {value!r} violates {vreq.describe(r["limit"])}'
+E       AssertionError: CTL-007: xte_max_outage_all_controllers = 1.5326944899591979 violates <= 1.5 m
+E       assert False
+
+tests/conftest.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-005] - As...
+FAILED tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-008] - As...
+FAILED tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-009] - As...
+FAILED tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-010] - As...
+FAILED tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-006] - As...
+FAILED tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-007] - As...
+6 failed, 62 passed in 11.30s
+    pytest exit 1
+=== [17:40:56] traceability matrix
+25 requirements, 25 verified (19 PASS, 6 FAIL), 0 NOT TESTED
+  LOC-001  PASS       sim: 1/1 passed | ekf.pos_rmse_mean = 0.2533 (limit <= 0.5 m; results/localization.json [haul_nominal])
+  LOC-002  PASS       sim: 1/1 passed | ukf.pos_rmse_mean = 0.2533 (limit <= 0.5 m; results/localization.json [haul_nominal])
+  LOC-003  PASS       sim: 1/1 passed | ekf.cep95 = 0.4379 (limit <= 1 m; results/localization.json [haul_nominal])
+  LOC-004  PASS       sim: 1/1 passed | ekf.cep95_outage = 1.768 (limit <= 2.5 m; results/localization.json [haul_outage])
+  LOC-005  FAIL       sim: 0/1 passed | ekf.lat_p99_outage = 2.273 (limit <= 1.5 m; results/localization.json [haul_outage])
+  LOC-006  PASS       sim: 1/1 passed | ekf.yaw_rmse_deg_mean = 0.2901 (limit <= 1 deg; results/localization.json [haul_nominal])
+  LOC-007  PASS       unit: 5/5 passed | sim: 1/1 passed | ekf.outlier_rejection_rate = 1 (limit >= 0.95; results/localization.json 
+  LOC-008  FAIL       sim: 0/1 passed | ekf.nees_in_bounds = 0.4777 (limit >= 0.9; results/localization.json [haul_nominal])
+  LOC-009  FAIL       sim: 0/1 passed | ukf.nees_in_bounds = 0.4777 (limit >= 0.9; results/localization.json [haul_nominal])
+  LOC-010  FAIL       sim: 0/1 passed | ekf.gnss_nis_mean = 1.261 (limit 1.5..2.5; results/localization.json [haul_nominal])
+  LOC-011  PASS       sim: 1/1 passed | ekf.recovery_err_5s_max = 0.4518 (limit <= 1 m; results/localization.json [haul_outage])
+  LOC-012  PASS       unit: 1/1 passed | replay: 1/1 passed | cpp_vs_python.max_abs_diff = 2.842e-14 (limit <= 1e-06; data/logs/haul
+  LOC-013  PASS       replay: 1/1 passed | runtime.cpp_ekf_step_us_mean = 0.2582 (limit <= 50 us; results/runtime.json)
+  LOC-014  PASS       replay: 4/4 passed | replay.max_abs_diff_between_runs = 0 (limit == 0; data/logs/haul_outage_s0.npz (ekf)) | r
+  SID-001  PASS       unit: 1/1 passed | sim: 1/1 passed | steer_yaw.fit_val_pct = 94.75 (limit >= 90 %; results/sysid.json)
+  SID-002  PASS       unit: 1/1 passed | sim: 1/1 passed | throttle_speed.fit_val_pct = 92.65 (limit >= 90 %; results/sysid.json)
+  SID-003  PASS       sim: 1/1 passed | bicycle.max_cornering_stiffness_rel_err = 0.07104 (limit <= 0.1; results/sysid.json)
+  SID-004  PASS       sim: 1/1 passed | steer_yaw.freq_mag_rms_err_db = 0.3436 (limit <= 2 dB; results/sysid.json)
+  CTL-001  PASS       sim: 1/1 passed | stanley.ekf.haul_nominal.xte_rms_max = 0.2239 (limit <= 0.3 m; results/control.json [summary
+  CTL-002  PASS       sim: 1/1 passed | pure_pursuit.ekf.haul_nominal.xte_rms_max = 0.3103 (limit <= 0.5 m; results/control.json [su
+  CTL-003  PASS       sim: 1/1 passed | mpc.ekf.haul_nominal.xte_rms_max = 0.2285 (limit <= 0.3 m; results/control.json [summary])
+  CTL-004  PASS       sim: 1/1 passed | speed_rms_max = 0.2081 (limit <= 0.5 m/s; results/control.json)
+  CTL-005  PASS       unit: 1/1 passed | sim: 1/1 passed | margins.stanley.gm_db = 7.881 (limit >= 6 dB; results/margins.json)
+  CTL-006  FAIL       unit: 1/1 passed | sim: 0/1 passed | margins.stanley.pm_deg = 26.81 (limit >= 45 deg; results/margins.json)
+  CTL-007  FAIL       sim: 0/1 passed | xte_max_outage_all_controllers = 1.533 (limit <= 1.5 m; results/control.json)
+    ok
+=== [17:40:56] report + plots
+# Results summary
+
+All numbers come from the files named in each section (simulation only).
+
+## Localization (results/localization.json)
+
+25 seeds per scenario; first 10 s excluded.
+
+| Scenario | Estimator | pos RMSE mean (m) | yaw RMSE (deg) | speed RMSE (m/s) | RMSE in outage (m) | NEES mean | NEES in 95 % bounds | GNSS NIS mean |
+|---|---|---|---|---|---|---|---|---|
+| haul_nominal | ekf | 0.253 | 0.290 | 0.023 | n/a | 8.36 | 0.478 | 1.26 |
+| haul_nominal | ukf | 0.253 | 0.290 | 0.023 | n/a | 8.37 | 0.478 | 1.26 |
+| haul_nominal | dr | 85.625 | 30.362 | 0.174 | n/a | n/a | n/a | n/a |
+| haul_outage | ekf | 0.460 | 0.318 | 0.023 | 0.929 | 7.72 | 0.453 | 1.26 |
+| haul_outage | ukf | 0.460 | 0.318 | 0.023 | 0.928 | 7.73 | 0.445 | 1.26 |
+| haul_outage | dr | 85.625 | 30.362 | 0.174 | 86.660 | n/a | n/a | n/a |
+
+EKF outlier rejection (haul_nominal): 1557/1557 multipath epochs rejected (1.000); clean fixes rejected: 0.0008; forced accepts: 0.
+
+## System identification (results/sysid.json)
+
+| Model | fit train (%) | fit held-out (%) |
+|---|---|---|
+| steer -> yaw rate, dynamic bicycle (Cf, Cr, tau) | 93.9 | 94.7 |
+| steer -> yaw rate, kinematic bicycle + lag | 86.5 | 84.9 |
+| steer -> yaw rate, ARX(2,2) 20 Hz | 93.5 | 86.0 |
+| throttle -> speed, FOPDT | 90.5 | 92.6 |
+
+Cf = 1.672e+06 N/rad (sim 1.8e+06, error 7.1 %), Cr = 1.921e+06 N/rad (sim 2e+06, error 3.9 %), tau_steer = 0.221 s (sim 0.25).
+FOPDT: K = 34.01 m/s per unit throttle, tau = 23.47 s, dead time = 0.75 s (simulator linearized at v0: K = 34.55, tau = 23.03).
+Frequency response: magnitude RMS error 0.34 dB, phase RMS error 1.42 deg over 38 frequencies with coherence >= 0.9.
+
+## Control (results/control.json, results/control_runs.csv)
+
+xte = cross-track error of the true rear axle; EKF rows: worst of seeds 0-4 on haul_*, seed 0 elsewhere.
+
+| Controller | Feedback | Scenario | xte RMS (m) | xte max (m) | heading RMS (deg) | speed RMS (m/s) | xte max in outage (m) |
+|---|---|---|---|---|---|---|---|
+| stanley | ekf | figure8 | 0.369 | 0.726 | 1.33 | 0.057 | n/a |
+| stanley | ekf | lane_change | 0.221 | 0.636 | 0.99 | 0.053 | n/a |
+| stanley | ekf | haul_nominal | 0.224 | 1.084 | 0.75 | 0.206 | n/a |
+| stanley | ekf | haul_outage | 0.468 | 1.550 | 0.82 | 0.205 | 1.533 |
+| stanley | truth | figure8 | 0.030 | 0.120 | 1.04 | 0.058 | n/a |
+| stanley | truth | lane_change | 0.086 | 0.229 | 0.58 | 0.023 | n/a |
+| stanley | truth | haul_nominal | 0.083 | 0.289 | 0.65 | 0.207 | n/a |
+| stanley | truth | haul_outage | 0.083 | 0.289 | 0.65 | 0.207 | 0.281 |
+| pure_pursuit | ekf | figure8 | 0.307 | 0.722 | 1.39 | 0.057 | n/a |
+| pure_pursuit | ekf | lane_change | 0.316 | 0.711 | 1.29 | 0.062 | n/a |
+| pure_pursuit | ekf | haul_nominal | 0.310 | 1.420 | 0.99 | 0.208 | n/a |
+| pure_pursuit | ekf | haul_outage | 0.531 | 1.552 | 1.06 | 0.206 | 1.528 |
+| pure_pursuit | truth | figure8 | 0.313 | 0.477 | 1.11 | 0.058 | n/a |
+| pure_pursuit | truth | lane_change | 0.211 | 0.503 | 0.92 | 0.022 | n/a |
+| pure_pursuit | truth | haul_nominal | 0.172 | 0.716 | 0.80 | 0.204 | n/a |
+| pure_pursuit | truth | haul_outage | 0.172 | 0.716 | 0.80 | 0.204 | 0.643 |
+| mpc | ekf | figure8 | 0.238 | 0.563 | 1.38 | 0.057 | n/a |
+| mpc | ekf | lane_change | 0.256 | 0.772 | 1.49 | 0.039 | n/a |
+| mpc | ekf | haul_nominal | 0.228 | 0.956 | 0.90 | 0.206 | n/a |
+| mpc | ekf | haul_outage | 0.479 | 1.533 | 1.02 | 0.203 | 1.516 |
+| mpc | truth | figure8 | 0.107 | 0.209 | 1.05 | 0.058 | n/a |
+| mpc | truth | lane_change | 0.096 | 0.266 | 0.79 | 0.023 | n/a |
+| mpc | truth | haul_nominal | 0.066 | 0.367 | 0.68 | 0.207 | n/a |
+| mpc | truth | haul_outage | 0.066 | 0.367 | 0.68 | 0.207 | 0.272 |
+
+MPC solve time (OSQP, haul_nominal): mean 1.48 ms, p99 7.68 ms.
+
+## Stability margins (results/margins.json)
+
+Linearized lateral loop at 10 m/s on the identified model, 50 ms delay (Pade 2).
+
+| Controller | GM (dB) | PM (deg) | GM true plant (dB) | PM true plant (deg) |
+|---|---|---|---|---|
+| stanley | 7.9 | 26.8 | 7.5 | 24.9 |
+| pure_pursuit | 13.7 | 29.9 | 13.3 | 28.6 |
+| mpc | 28.7 | 25.0 | 29.8 | 23.5 |
+
+Stanley gain sweep (analysis only): k=0.2: GM 10.6 dB / PM 43.1 deg, k=0.4: GM 9.6 dB / PM 36.7 deg, k=0.6: GM 8.7 dB / PM 31.4 deg, k=0.8: GM 7.9 dB / PM 26.8 deg, k=1.0: GM 7.1 dB / PM 22.9 deg, k=1.5: GM 5.2 dB / PM 15.2 deg
+
+## C++ port and runtime (results/cpp_vs_python.json, results/runtime.json)
+
+Max |C++ - Python| over all states and samples: 2.84e-14.
+Mean time per 100 Hz step: C++ EKF 0.258 us, Python EKF 23.2 us, Python UKF 56.5 us (AMD Ryzen 5 8645HS w/ Radeon 760M Graphics; WSL2 on a laptop (Ryzen 5 8645HS); other simulation jobs were running on the same machine, so timings are indicative only).
+
+## robot_localization (results/robot_localization_compare.json)
+
+See results/accuracy_qualification.md (seed 0 only).
+
+## Tests (results/test_counts.json)
+
+```
+{
+ "pytest": {
+  "tests": 68,
+  "failures": 6,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 62
+ },
+ "gtest": {
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 7
+ },
+ "pytest_by_level": {
+  "replay": {
+   "passed": 7,
+   "failed": 0,
+   "skipped": 0
+  },
+  "sim": {
+   "passed": 17,
+   "failed": 6,
+   "skipped": 0
+  },
+  "unit": {
+   "passed": 38,
+   "failed": 0,
+   "skipped": 0
+  }
+ }
+}
+```
+
+## Requirements (results/vnv/traceability_matrix.md)
+
+25 requirements: 19 PASS, 6 FAIL, 0 NOT TESTED.
+
+## Machine
+
+Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39 / Python 3.12.3; WSL2 on a Ryzen 5 8645HS laptop with other simulation jobs running at the same time.
+
+    ok
+=== done; failed steps: none

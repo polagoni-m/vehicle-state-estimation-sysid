@@ -1,0 +1,130 @@
+{
+ "definition": {
+  "horizontal_error": "Euclidean rear-axle position error",
+  "CEP50/CEP95": "50th / 95th percentile of horizontal error, all Monte Carlo samples pooled",
+  "lateral_p95/p99": "95th / 99th percentile of |error perpendicular to true heading|",
+  "no_outage": "haul_nominal, all samples after 10 s convergence",
+  "outage": "haul_outage, samples inside the GNSS outage windows (20 s + 30 s)",
+  "runs": "25 seeds per scenario"
+ },
+ "estimators": {
+  "ekf": {
+   "no_outage": {
+    "cep50": 0.21319748194618449,
+    "cep95": 0.4379318914308737,
+    "lat_p95": 0.37860132330728313,
+    "lat_p99": 0.4965731209430823,
+    "pos_rmse_mean": 0.2533250530742428
+   },
+   "outage": {
+    "cep50": 0.6304047161752714,
+    "cep95": 1.7675703061051362,
+    "lat_p95": 1.5734217700156636,
+    "lat_p99": 2.2728727600588283,
+    "pos_rmse": 0.9286755664121209
+   },
+   "haul_outage_full_run": {
+    "cep50": 0.23165113662474776,
+    "cep95": 1.0498047037612759,
+    "lat_p95": 0.8557500886936044,
+    "lat_p99": 1.5802294423827095,
+    "pos_rmse_mean": 0.46026235733907805
+   }
+  },
+  "ukf": {
+   "no_outage": {
+    "cep50": 0.21319489896453359,
+    "cep95": 0.43792989092382734,
+    "lat_p95": 0.37859210077526095,
+    "lat_p99": 0.49656390284448654,
+    "pos_rmse_mean": 0.2533261859229248
+   },
+   "outage": {
+    "cep50": 0.6301478547506304,
+    "cep95": 1.7663789628423578,
+    "lat_p95": 1.5730602295288358,
+    "lat_p99": 2.2726608553789753,
+    "pos_rmse": 0.928299310685888
+   },
+   "haul_outage_full_run": {
+    "cep50": 0.2316593211340853,
+    "cep95": 1.0493125704524364,
+    "lat_p95": 0.855569025214469,
+    "lat_p99": 1.5798355821749217,
+    "pos_rmse_mean": 0.4601116749674163
+   }
+  },
+  "dr": {
+   "no_outage": {
+    "cep50": 52.81187733500854,
+    "cep95": 217.75078217474064,
+    "lat_p95": 152.47655938638724,
+    "lat_p99": 268.90210610095187,
+    "pos_rmse_mean": 85.62517211033656
+   },
+   "outage": {
+    "cep50": 49.98236100610417,
+    "cep95": 173.3953212458038,
+    "lat_p95": 127.64006331655034,
+    "lat_p99": 226.76625746168907,
+    "pos_rmse": 86.6603027293563
+   },
+   "haul_outage_full_run": {
+    "cep50": 52.81187733500854,
+    "cep95": 217.75078217474064,
+    "lat_p95": 152.47655938638724,
+    "lat_p99": 268.90210610095187,
+    "pos_rmse_mean": 85.62517211033656
+   }
+  }
+ },
+ "robot_localization_seed0": {
+  "note": "single seed (0); same log replayed through robot_localization ekf_node; project EKF on the same log for reference",
+  "haul_nominal_s0": {
+   "robot_localization": {
+    "pos_rmse": 0.3655397991066439,
+    "yaw_rmse_deg": 0.5126282099357391,
+    "cep50": 0.3403844435171605,
+    "cep95": 0.577316923662943,
+    "lat_p95": 0.34717090244605286,
+    "lat_p99": 0.4469176669848553,
+    "pos_max": 0.7472859918587669
+   },
+   "ekf": {
+    "pos_rmse": 0.22404688584514743,
+    "yaw_rmse_deg": 0.2726389600106467,
+    "cep50": 0.1879048090139423,
+    "cep95": 0.4018934036545897,
+    "lat_p95": 0.32226865784882036,
+    "lat_p99": 0.3813802823834146,
+    "pos_max": 0.5862935921146598
+   }
+  },
+  "haul_outage_s0": {
+   "robot_localization": {
+    "pos_rmse": 4.118693914064449,
+    "yaw_rmse_deg": 1.07123574025307,
+    "cep50": 0.46776174962863504,
+    "cep95": 10.061686426755447,
+    "lat_p95": 9.308599426152963,
+    "lat_p99": 13.259857139782419,
+    "pos_max": 14.414125729755538,
+    "pos_rmse_outage": 3.771797383080879,
+    "cep95_outage": 7.005258413853644,
+    "lat_p99_outage": 6.734341231092459
+   },
+   "ekf": {
+    "pos_rmse": 0.3439260286400685,
+    "yaw_rmse_deg": 0.2946462735324456,
+    "cep50": 0.20064348523685058,
+    "cep95": 0.812288148670076,
+    "lat_p95": 0.4931305560079273,
+    "lat_p99": 0.9933595553348146,
+    "pos_max": 1.2912198666537886,
+    "pos_rmse_outage": 0.6451528296047206,
+    "cep95_outage": 1.0521079699698186,
+    "lat_p99_outage": 1.1767410723726521
+   }
+  }
+ }
+}

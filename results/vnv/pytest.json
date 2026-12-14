@@ -1,0 +1,885 @@
+{
+ "records": [
+  {
+   "nodeid": "tests/replay/test_replay.py::test_replay_is_bit_identical[ekf]",
+   "reqs": [
+    "LOC-014"
+   ],
+   "level": "replay",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-014",
+     "metric": "replay.max_abs_diff_between_runs",
+     "value": 0.0,
+     "limit": "== 0",
+     "passed": true,
+     "source": "data/logs/haul_outage_s0.npz (ekf)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/replay/test_replay.py::test_replay_is_bit_identical[ukf]",
+   "reqs": [
+    "LOC-014"
+   ],
+   "level": "replay",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-014",
+     "metric": "replay.max_abs_diff_between_runs",
+     "value": 0.0,
+     "limit": "== 0",
+     "passed": true,
+     "source": "data/logs/haul_outage_s0.npz (ukf)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/replay/test_replay.py::test_replay_is_bit_identical[dr]",
+   "reqs": [
+    "LOC-014"
+   ],
+   "level": "replay",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-014",
+     "metric": "replay.max_abs_diff_between_runs",
+     "value": 0.0,
+     "limit": "== 0",
+     "passed": true,
+     "source": "data/logs/haul_outage_s0.npz (dr)",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/replay/test_replay.py::test_replay_reproduces_closed_loop_ekf",
+   "reqs": [
+    "LOC-014"
+   ],
+   "level": "replay",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/replay/test_replay.py::test_replay_cli_json",
+   "reqs": [],
+   "level": "replay",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/replay/test_replay.py::test_cpp_ekf_matches_python_on_full_log",
+   "reqs": [
+    "LOC-012"
+   ],
+   "level": "replay",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-012",
+     "metric": "cpp_vs_python.max_abs_diff",
+     "value": 2.842170943040401e-14,
+     "limit": "<= 1e-06",
+     "passed": true,
+     "source": "data/logs/haul_nominal_s0.npz, C++ vs Python",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/replay/test_replay.py::test_cpp_runtime",
+   "reqs": [
+    "LOC-013"
+   ],
+   "level": "replay",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-013",
+     "metric": "runtime.cpp_ekf_step_us_mean",
+     "value": 0.25825,
+     "limit": "<= 50 us",
+     "passed": true,
+     "source": "results/runtime.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_every_sim_requirement_has_a_source",
+   "reqs": [],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-001]",
+   "reqs": [
+    "LOC-001"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-001",
+     "metric": "ekf.pos_rmse_mean",
+     "value": 0.2533250530742428,
+     "limit": "<= 0.5 m",
+     "passed": true,
+     "source": "results/localization.json [haul_nominal]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-002]",
+   "reqs": [
+    "LOC-002"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-002",
+     "metric": "ukf.pos_rmse_mean",
+     "value": 0.2533261859229248,
+     "limit": "<= 0.5 m",
+     "passed": true,
+     "source": "results/localization.json [haul_nominal]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-003]",
+   "reqs": [
+    "LOC-003"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-003",
+     "metric": "ekf.cep95",
+     "value": 0.4379318914308737,
+     "limit": "<= 1 m",
+     "passed": true,
+     "source": "results/localization.json [haul_nominal]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-004]",
+   "reqs": [
+    "LOC-004"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-004",
+     "metric": "ekf.cep95_outage",
+     "value": 1.7675703061051362,
+     "limit": "<= 2.5 m",
+     "passed": true,
+     "source": "results/localization.json [haul_outage]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-005]",
+   "reqs": [
+    "LOC-005"
+   ],
+   "level": "sim",
+   "outcome": "failed",
+   "message": "E       AssertionError: LOC-005: ekf.lat_p99_outage = 2.2728727600588283 violates <= 1.5 m\nE       assert False",
+   "evidence": [
+    {
+     "req": "LOC-005",
+     "metric": "ekf.lat_p99_outage",
+     "value": 2.2728727600588283,
+     "limit": "<= 1.5 m",
+     "passed": false,
+     "source": "results/localization.json [haul_outage]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-006]",
+   "reqs": [
+    "LOC-006"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-006",
+     "metric": "ekf.yaw_rmse_deg_mean",
+     "value": 0.2901435166693921,
+     "limit": "<= 1 deg",
+     "passed": true,
+     "source": "results/localization.json [haul_nominal]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-007]",
+   "reqs": [
+    "LOC-007"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-007",
+     "metric": "ekf.outlier_rejection_rate",
+     "value": 1.0,
+     "limit": ">= 0.95",
+     "passed": true,
+     "source": "results/localization.json [haul_nominal]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-008]",
+   "reqs": [
+    "LOC-008"
+   ],
+   "level": "sim",
+   "outcome": "failed",
+   "message": "E       AssertionError: LOC-008: ekf.nees_in_bounds = 0.4777327935222672 violates >= 0.9\nE       assert False",
+   "evidence": [
+    {
+     "req": "LOC-008",
+     "metric": "ekf.nees_in_bounds",
+     "value": 0.4777327935222672,
+     "limit": ">= 0.9",
+     "passed": false,
+     "source": "results/localization.json [haul_nominal]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-009]",
+   "reqs": [
+    "LOC-009"
+   ],
+   "level": "sim",
+   "outcome": "failed",
+   "message": "E       AssertionError: LOC-009: ukf.nees_in_bounds = 0.4777327935222672 violates >= 0.9\nE       assert False",
+   "evidence": [
+    {
+     "req": "LOC-009",
+     "metric": "ukf.nees_in_bounds",
+     "value": 0.4777327935222672,
+     "limit": ">= 0.9",
+     "passed": false,
+     "source": "results/localization.json [haul_nominal]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-010]",
+   "reqs": [
+    "LOC-010"
+   ],
+   "level": "sim",
+   "outcome": "failed",
+   "message": "E       AssertionError: LOC-010: ekf.gnss_nis_mean = 1.2608006471025828 violates 1.5..2.5\nE       assert False",
+   "evidence": [
+    {
+     "req": "LOC-010",
+     "metric": "ekf.gnss_nis_mean",
+     "value": 1.2608006471025828,
+     "limit": "1.5..2.5",
+     "passed": false,
+     "source": "results/localization.json [haul_nominal]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[LOC-011]",
+   "reqs": [
+    "LOC-011"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "LOC-011",
+     "metric": "ekf.recovery_err_5s_max",
+     "value": 0.4517777238095558,
+     "limit": "<= 1 m",
+     "passed": true,
+     "source": "results/localization.json [haul_outage]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[SID-001]",
+   "reqs": [
+    "SID-001"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "SID-001",
+     "metric": "steer_yaw.fit_val_pct",
+     "value": 94.74823161826953,
+     "limit": ">= 90 %",
+     "passed": true,
+     "source": "results/sysid.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[SID-002]",
+   "reqs": [
+    "SID-002"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "SID-002",
+     "metric": "throttle_speed.fit_val_pct",
+     "value": 92.64822653729009,
+     "limit": ">= 90 %",
+     "passed": true,
+     "source": "results/sysid.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[SID-003]",
+   "reqs": [
+    "SID-003"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "SID-003",
+     "metric": "bicycle.max_cornering_stiffness_rel_err",
+     "value": 0.07103712667043696,
+     "limit": "<= 0.1",
+     "passed": true,
+     "source": "results/sysid.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[SID-004]",
+   "reqs": [
+    "SID-004"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "SID-004",
+     "metric": "steer_yaw.freq_mag_rms_err_db",
+     "value": 0.34362447497889786,
+     "limit": "<= 2 dB",
+     "passed": true,
+     "source": "results/sysid.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-001]",
+   "reqs": [
+    "CTL-001"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "CTL-001",
+     "metric": "stanley.ekf.haul_nominal.xte_rms_max",
+     "value": 0.2238628452216545,
+     "limit": "<= 0.3 m",
+     "passed": true,
+     "source": "results/control.json [summary]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-002]",
+   "reqs": [
+    "CTL-002"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "CTL-002",
+     "metric": "pure_pursuit.ekf.haul_nominal.xte_rms_max",
+     "value": 0.31028678868826676,
+     "limit": "<= 0.5 m",
+     "passed": true,
+     "source": "results/control.json [summary]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-003]",
+   "reqs": [
+    "CTL-003"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "CTL-003",
+     "metric": "mpc.ekf.haul_nominal.xte_rms_max",
+     "value": 0.2284696790078786,
+     "limit": "<= 0.3 m",
+     "passed": true,
+     "source": "results/control.json [summary]",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-004]",
+   "reqs": [
+    "CTL-004"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "CTL-004",
+     "metric": "speed_rms_max",
+     "value": 0.20810793208069464,
+     "limit": "<= 0.5 m/s",
+     "passed": true,
+     "source": "results/control.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-005]",
+   "reqs": [
+    "CTL-005"
+   ],
+   "level": "sim",
+   "outcome": "passed",
+   "message": "",
+   "evidence": [
+    {
+     "req": "CTL-005",
+     "metric": "margins.stanley.gm_db",
+     "value": 7.880981474109442,
+     "limit": ">= 6 dB",
+     "passed": true,
+     "source": "results/margins.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-006]",
+   "reqs": [
+    "CTL-006"
+   ],
+   "level": "sim",
+   "outcome": "failed",
+   "message": "E       AssertionError: CTL-006: margins.stanley.pm_deg = 26.812721736908117 violates >= 45 deg\nE       assert False",
+   "evidence": [
+    {
+     "req": "CTL-006",
+     "metric": "margins.stanley.pm_deg",
+     "value": 26.812721736908117,
+     "limit": ">= 45 deg",
+     "passed": false,
+     "source": "results/margins.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/sim/test_requirements_sim.py::test_sim_requirement[CTL-007]",
+   "reqs": [
+    "CTL-007"
+   ],
+   "level": "sim",
+   "outcome": "failed",
+   "message": "E       AssertionError: CTL-007: xte_max_outage_all_controllers = 1.5326944899591979 violates <= 1.5 m\nE       assert False",
+   "evidence": [
+    {
+     "req": "CTL-007",
+     "metric": "xte_max_outage_all_controllers",
+     "value": 1.5326944899591979,
+     "limit": "<= 1.5 m",
+     "passed": false,
+     "source": "results/control.json",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_on_path_straight_gives_zero_steering[stanley]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_on_path_straight_gives_zero_steering[pure_pursuit]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_on_path_straight_gives_zero_steering[mpc]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_left_offset_steers_right[stanley]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_left_offset_steers_right[pure_pursuit]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_left_offset_steers_right[mpc]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_pure_pursuit_on_circle_returns_kinematic_steering",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_speed_pid_feedforward_inverts_model",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_margin_computation_matches_textbook_loop",
+   "reqs": [
+    "CTL-005",
+    "CTL-006"
+   ],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_control.py::test_stanley_loop_margins_are_finite_and_closed_loop_stable",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_jacobian_matches_finite_difference",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_batch_process_model_matches_single",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_gate_rejects_multipath_jump[EKF]",
+   "reqs": [
+    "LOC-007"
+   ],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_gate_rejects_multipath_jump[UKF]",
+   "reqs": [
+    "LOC-007"
+   ],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_gate_accepts_consistent_fix_and_forces_after_ten[EKF]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_gate_accepts_consistent_fix_and_forces_after_ten[UKF]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_ekf_and_ukf_agree_on_near_linear_problem",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_ukf_yaw_mean_across_wrap",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_covariance_symmetric_positive_definite_after_many_steps",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_estimators.py::test_nees_of_correct_covariance_averages_state_dimension",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_metrics_sysid.py::test_cep_of_circular_gaussian",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_metrics_sysid.py::test_lateral_error_sign_and_magnitude",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_metrics_sysid.py::test_nrmse_fit",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_metrics_sysid.py::test_fopdt_fit_recovers_known_model",
+   "reqs": [
+    "SID-002"
+   ],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_metrics_sysid.py::test_bicycle_fit_recovers_cornering_stiffness_on_linear_data",
+   "reqs": [
+    "SID-001"
+   ],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_metrics_sysid.py::test_frequency_response_of_known_system",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_dynamic_steady_state_yaw_rate_matches_bicycle_gain[6.0]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_dynamic_steady_state_yaw_rate_matches_bicycle_gain[10.0]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_dynamic_steady_state_yaw_rate_matches_bicycle_gain[14.0]",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_kinematic_model_has_no_slip",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_steering_actuator_rate_limit",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_linear_lateral_model_is_stable_and_understeering",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_sensors_are_deterministic_per_seed",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_gnss_outage_and_rates",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vehicle_sensors.py::test_gyro_noise_statistics",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vnv.py::test_requirements_file_is_valid_and_sized",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vnv.py::test_check_ops",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  },
+  {
+   "nodeid": "tests/unit/test_vnv.py::test_matrix_verdicts",
+   "reqs": [],
+   "level": "unit",
+   "outcome": "passed",
+   "message": "",
+   "evidence": []
+  }
+ ]
+}

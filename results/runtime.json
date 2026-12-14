@@ -1,0 +1,25 @@
+{
+ "cpp_ekf_step_us_mean": 0.25825,
+ "python_ekf_step_us_mean": 23.154465203675773,
+ "python_ukf_step_us_mean": 56.53717655191231,
+ "per_log": {
+  "haul_outage_s0": {
+   "python_ekf_us_per_step": 21.770729535009806,
+   "python_ukf_us_per_step": 59.014636342394766,
+   "cpp_ekf_us_per_step": 0.2539
+  },
+  "haul_nominal_s0": {
+   "python_ekf_us_per_step": 24.53820087234174,
+   "python_ukf_us_per_step": 54.05971676142986,
+   "cpp_ekf_us_per_step": 0.2626
+  }
+ },
+ "definition": "wall time of the whole replay loop / number of 100 Hz samples (predict + any due odometry/GNSS update); best of repeated passes",
+ "machine": {
+  "cpu": "AMD Ryzen 5 8645HS w/ Radeon 760M Graphics",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "python": "3.12.3",
+  "note": "WSL2 on a laptop (Ryzen 5 8645HS); other simulation jobs were running on the same machine, so timings are indicative only",
+  "measured_at": "2026-12-14 17:38:01"
+ }
+}

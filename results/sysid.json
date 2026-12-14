@@ -1,0 +1,70 @@
+{
+ "bicycle": {
+  "Cf": 1672133.1719932135,
+  "Cr": 1921280.8125776823,
+  "tau_steer": 0.22052565831605994,
+  "cost": 195.20410084643854,
+  "Cf_true": 1800000.0,
+  "Cr_true": 2000000.0,
+  "tau_true": 0.25,
+  "Cf_rel_err": 0.07103712667043696,
+  "Cr_rel_err": 0.039359593711158845,
+  "tau_rel_err": 0.11789736673576023,
+  "K_us": 0.006353259690217829,
+  "K_us_true": 0.005466666666666664,
+  "fit_train_r_pct": 93.93752502591768,
+  "fit_val_r_pct": 94.74823161826953,
+  "fit_train_ay_pct": 85.16443805235674,
+  "fit_val_ay_pct": 87.48318534988218,
+  "v_train": 9.999083490658476,
+  "v_val": 9.998660558232539,
+  "max_cornering_stiffness_rel_err": 0.07103712667043696
+ },
+ "kinematic": {
+  "tau_steer": 0.45158424410152687,
+  "fit_train_pct": 86.48123303023728,
+  "fit_val_pct": 84.91442591856537
+ },
+ "arx": {
+  "theta": [
+   -0.3697997795396162,
+   -0.42017126322923676,
+   -0.27727449864560355,
+   0.6516211937771678
+  ],
+  "dt": 0.05,
+  "fit_train_pct": 93.45858231792903,
+  "fit_val_pct": 86.01482724955291
+ },
+ "steer_yaw": {
+  "model": "dynamic bicycle + 1st-order actuator (output-error LS)",
+  "fit_train_pct": 93.93752502591768,
+  "fit_val_pct": 94.74823161826953,
+  "freq_mag_rms_err_db": 0.34362447497889786,
+  "freq_phase_rms_err_deg": 1.4239669904924042,
+  "freq_points_in_band": 38,
+  "freq_band_hz": [
+   0.0390625,
+   0.76171875
+  ]
+ },
+ "throttle_speed": {
+  "K": 34.014580445160284,
+  "tau": 23.469846987566072,
+  "theta": 0.75,
+  "u0": 0.415,
+  "v0": 9.729132489533214,
+  "fit_train_pct": 90.51105117306334,
+  "fit_val_pct": 92.64822653729009,
+  "K_linearized_sim": 34.547954570252514,
+  "tau_linearized_sim": 23.031969713501677,
+  "delay_sim": 0.25,
+  "drive_lag_sim": 0.6
+ },
+ "experiments": {
+  "train_steer": "sysid_steer_chirp seed 1",
+  "val_steer": "sysid_steer_prbs seed 2",
+  "train_throttle": "sysid_throttle_prbs seed 3",
+  "val_throttle": "sysid_throttle_steps seed 4"
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "summary": {
+  "stanley": {
+   "ekf": {
+    "figure8": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.3694409738906773,
+     "xte_rms_max": 0.3694409738906773,
+     "xte_max": 0.7263921909746295,
+     "heading_rms_deg_mean": 1.326039340216196,
+     "speed_rms_max": 0.05661690957888324,
+     "all_completed": true
+    },
+    "lane_change": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.22109023500968408,
+     "xte_rms_max": 0.22109023500968408,
+     "xte_max": 0.635602011211026,
+     "heading_rms_deg_mean": 0.9856131581252817,
+     "speed_rms_max": 0.05250124872694174,
+     "all_completed": true
+    },
+    "haul_nominal": {
+     "n_runs": 5,
+     "xte_rms_mean": 0.21567277507913554,
+     "xte_rms_max": 0.2238628452216545,
+     "xte_max": 1.0840322207266737,
+     "heading_rms_deg_mean": 0.745633654271478,
+     "speed_rms_max": 0.2064452497021594,
+     "all_completed": true
+    },
+    "haul_outage": {
+     "n_runs": 5,
+     "xte_rms_mean": 0.3279929543333668,
+     "xte_rms_max": 0.468070658065384,
+     "xte_max": 1.5497099160555194,
+     "heading_rms_deg_mean": 0.8213919450462365,
+     "speed_rms_max": 0.20524998882737272,
+     "all_completed": true,
+     "xte_max_outage": 1.5326944899591979
+    }
+   },
+   "truth": {
+    "figure8": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.03031873991191332,
+     "xte_rms_max": 0.03031873991191332,
+     "xte_max": 0.12008786574063546,
+     "heading_rms_deg_mean": 1.0355900235756788,
+     "speed_rms_max": 0.057810627107767285,
+     "all_completed": true
+    },
+    "lane_change": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.0862801291921565,
+     "xte_rms_max": 0.0862801291921565,
+     "xte_max": 0.2289511766358478,
+     "heading_rms_deg_mean": 0.5841180963141823,
+     "speed_rms_max": 0.022788697802668567,
+     "all_completed": true
+    },
+    "haul_nominal": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.0827627842399365,
+     "xte_rms_max": 0.0827627842399365,
+     "xte_max": 0.28938702286419526,
+     "heading_rms_deg_mean": 0.6545681656389781,
+     "speed_rms_max": 0.20670216094244578,
+     "all_completed": true
+    },
+    "haul_outage": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.0827627842399365,
+     "xte_rms_max": 0.0827627842399365,
+     "xte_max": 0.28938702286419526,
+     "heading_rms_deg_mean": 0.6545681656389781,
+     "speed_rms_max": 0.20670216094244578,
+     "all_completed": true,
+     "xte_max_outage": 0.2805162604272482
+    }
+   }
+  },
+  "pure_pursuit": {
+   "ekf": {
+    "figure8": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.3066411909196418,
+     "xte_rms_max": 0.3066411909196418,
+     "xte_max": 0.7222220193641183,
+     "heading_rms_deg_mean": 1.3925188862624276,
+     "speed_rms_max": 0.05700166928031759,
+     "all_completed": true
+    },
+    "lane_change": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.3159120804805053,
+     "xte_rms_max": 0.3159120804805053,
+     "xte_max": 0.71090358573056,
+     "heading_rms_deg_mean": 1.2947556547621584,
+     "speed_rms_max": 0.061988999438899045,
+     "all_completed": true
+    },
+    "haul_nominal": {
+     "n_runs": 5,
+     "xte_rms_mean": 0.2880693091120866,
+     "xte_rms_max": 0.31028678868826676,
+     "xte_max": 1.419832152224885,
+     "heading_rms_deg_mean": 0.991318209714682,
+     "speed_rms_max": 0.20810793208069464,
+     "all_completed": true
+    },
+    "haul_outage": {
+     "n_runs": 5,
+     "xte_rms_mean": 0.3932137476201407,
+     "xte_rms_max": 0.5310383655635643,
+     "xte_max": 1.552062164042951,
+     "heading_rms_deg_mean": 1.0598348553157975,
+     "speed_rms_max": 0.20595379111332615,
+     "all_completed": true,
+     "xte_max_outage": 1.5281809759409075
+    }
+   },
+   "truth": {
+    "figure8": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.3132686657713978,
+     "xte_rms_max": 0.3132686657713978,
+     "xte_max": 0.4766413932375111,
+     "heading_rms_deg_mean": 1.1120418260188962,
+     "speed_rms_max": 0.05753266621732087,
+     "all_completed": true
+    },
+    "lane_change": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.21121045216608386,
+     "xte_rms_max": 0.21121045216608386,
+     "xte_max": 0.5028081339011605,
+     "heading_rms_deg_mean": 0.9156631922499698,
+     "speed_rms_max": 0.022469341907359937,
+     "all_completed": true
+    },
+    "haul_nominal": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.17196887698750338,
+     "xte_rms_max": 0.17196887698750338,
+     "xte_max": 0.7159883792635755,
+     "heading_rms_deg_mean": 0.8011977141134451,
+     "speed_rms_max": 0.20439203903452974,
+     "all_completed": true
+    },
+    "haul_outage": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.17196887698750338,
+     "xte_rms_max": 0.17196887698750338,
+     "xte_max": 0.7159883792635755,
+     "heading_rms_deg_mean": 0.8011977141134451,
+     "speed_rms_max": 0.20439203903452974,
+     "all_completed": true,
+     "xte_max_outage": 0.6429464135716314
+    }
+   }
+  },
+  "mpc": {
+   "ekf": {
+    "figure8": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.23758387619958232,
+     "xte_rms_max": 0.23758387619958232,
+     "xte_max": 0.5633665104333545,
+     "heading_rms_deg_mean": 1.377671108457525,
+     "speed_rms_max": 0.0571724071931918,
+     "all_completed": true,
+     "mpc_solve_ms_mean": 1.0482562615843813,
+     "mpc_solve_ms_p99": 2.1909826600159428
+    },
+    "lane_change": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.255664307903909,
+     "xte_rms_max": 0.255664307903909,
+     "xte_max": 0.7723782409134599,
+     "heading_rms_deg_mean": 1.4913802236613098,
+     "speed_rms_max": 0.03915658304884613,
+     "all_completed": true,
+     "mpc_solve_ms_mean": 1.0945932336136317,
+     "mpc_solve_ms_p99": 2.383933279995176
+    },
+    "haul_nominal": {
+     "n_runs": 5,
+     "xte_rms_mean": 0.21441508290669872,
+     "xte_rms_max": 0.2284696790078786,
+     "xte_max": 0.9555979110536792,
+     "heading_rms_deg_mean": 0.8970854535438862,
+     "speed_rms_max": 0.20571876390297017,
+     "all_completed": true,
+     "mpc_solve_ms_mean": 1.4816105637482733,
+     "mpc_solve_ms_p99": 7.681722000006645
+    },
+    "haul_outage": {
+     "n_runs": 5,
+     "xte_rms_mean": 0.33398215812490734,
+     "xte_rms_max": 0.47872111231756986,
+     "xte_max": 1.5332751730182679,
+     "heading_rms_deg_mean": 1.0181053749881794,
+     "speed_rms_max": 0.2031847744638288,
+     "all_completed": true,
+     "xte_max_outage": 1.5160489994316322,
+     "mpc_solve_ms_mean": 1.5019268026430668,
+     "mpc_solve_ms_p99": 9.794151159995893
+    }
+   },
+   "truth": {
+    "figure8": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.10659163181042038,
+     "xte_rms_max": 0.10659163181042038,
+     "xte_max": 0.20864256392951563,
+     "heading_rms_deg_mean": 1.0529322663344474,
+     "speed_rms_max": 0.05775073349515981,
+     "all_completed": true,
+     "mpc_solve_ms_mean": 1.1040539739189903,
+     "mpc_solve_ms_p99": 2.642753799997308
+    },
+    "lane_change": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.0958017881295998,
+     "xte_rms_max": 0.0958017881295998,
+     "xte_max": 0.2658412679095086,
+     "heading_rms_deg_mean": 0.7942335335392545,
+     "speed_rms_max": 0.023390503492643683,
+     "all_completed": true,
+     "mpc_solve_ms_mean": 0.994396265100389,
+     "mpc_solve_ms_p99": 2.3865399500081703
+    },
+    "haul_nominal": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.06587974922485959,
+     "xte_rms_max": 0.06587974922485959,
+     "xte_max": 0.3665306833728628,
+     "heading_rms_deg_mean": 0.6777100528429678,
+     "speed_rms_max": 0.20680259517163455,
+     "all_completed": true,
+     "mpc_solve_ms_mean": 1.4115476422871738,
+     "mpc_solve_ms_p99": 3.9395500000011934
+    },
+    "haul_outage": {
+     "n_runs": 1,
+     "xte_rms_mean": 0.06587974922485959,
+     "xte_rms_max": 0.06587974922485959,
+     "xte_max": 0.3665306833728628,
+     "heading_rms_deg_mean": 0.6777100528429678,
+     "speed_rms_max": 0.20680259517163455,
+     "all_completed": true,
+     "xte_max_outage": 0.27153624418812683,
+     "mpc_solve_ms_mean": 1.3168615483371087,
+     "mpc_solve_ms_p99": 4.166524400005765
+    }
+   }
+  }
+ },
+ "speed_rms_max": 0.20810793208069464,
+ "xte_max_outage_all_controllers": 1.5326944899591979,
+ "haul_seeds": 5
+}

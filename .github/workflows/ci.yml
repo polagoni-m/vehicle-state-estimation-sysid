@@ -1,0 +1,25 @@
+# CI definition (kept in the repository; it has not been run on GitHub).
+# scripts/ci_local.sh runs the same steps locally and logs to results/ci_local.log.
+name: ci
+on: [push, pull_request]
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ libeigen3-dev libgtest-dev
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python packages
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+      - name: Pipeline (reduced Monte Carlo, no ROS)
+        run: SEEDS=5 SKIP_RL=1 bash scripts/ci_local.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: results/

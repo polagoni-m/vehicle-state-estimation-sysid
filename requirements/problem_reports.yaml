@@ -31,7 +31,11 @@ reports:
       not contain it; (2) the 99 % chi-square gate removes the upper tail of
       the clean innovations. The NIS is low because R was inflated to absorb
       correlated noise, a known limitation of treating coloured noise as
-      white.
+      white. Check (scripts/check_gnss_noise_model.py,
+      results/consistency/gnss_noise_model_check.json): with the
+      Gauss-Markov error removed from the logged fixes the NIS mean stays at
+      1.252 with R = 0.50^2, and is 1.864 with R = 0.40^2, so the inflated R
+      is the cause and the correlated part does not reach the innovation.
     next_steps: >-
       Model the GNSS error explicitly: augment the state with a 2-D
       Gauss-Markov bias (tau 30 s) and set R to the white part (0.40 m). As an
@@ -46,7 +50,9 @@ reports:
     summary: >-
       Monte Carlo average NEES (EKF and UKF) is in the 95 % band at only 48 %
       of epochs. It is mostly above the band: the filter is over-confident in
-      position because of the unmodelled correlated GNSS error.
+      position because of the unmodelled correlated GNSS error. That error is
+      not the only cause: speed and wheel-speed scale are under-confident and
+      the accelerometer bias is over-confident.
     evidence: >-
       results/localization.json haul_nominal: ekf.nees_mean = 8.36 (7-state,
       band 5.61..8.54), nees_in_bounds = 0.478, nees_above = 0.413,
@@ -65,10 +71,22 @@ reports:
       modelled as white. EKF and UKF give the same result because the error
       is in the noise model, not in the linearization: the motion model is
       only mildly nonlinear at these yaw rates.
+      Check (scripts/check_gnss_noise_model.py,
+      results/consistency/gnss_noise_model_check.json, EKF, 25 seeds): with
+      the Gauss-Markov error removed from the logged fixes, position NEES
+      falls from 3.76 to 0.99 (R = 0.50^2) or 1.38 (R = 0.40^2), which
+      confirms the position part. The 7-state NEES is then still in the band
+      at only 0.344 / 0.409 of epochs, now mostly below it (nees_below 0.583
+      / 0.498). The per-state mean of e^2 / P_ii (1 = consistent) in the
+      delivered filter is px 1.84, py 1.92, yaw 1.19, v 0.44, bg 0.72,
+      ba 1.91, s 0.25: the speed and scale covariances are too large (q_v
+      and the odometry model are conservative) and the accelerometer-bias
+      covariance is too small. Modelling the GNSS error alone will not make
+      LOC-008/009 pass.
     next_steps: >-
-      Same fix as PR-001 (Gauss-Markov GNSS bias states). Re-check NEES
-      afterwards. If the yaw/bias NEES is still high, add process noise for
-      sideslip at the rear axle.
+      Same fix as PR-001 (Gauss-Markov GNSS bias states). Then retune the
+      speed, scale and accelerometer-bias noise (q_v, s_rw, ba_rw, odometry
+      slip) against the per-state normalized errors and re-check NEES.
 
   - id: PR-003
     requirements: [LOC-005, CTL-007]

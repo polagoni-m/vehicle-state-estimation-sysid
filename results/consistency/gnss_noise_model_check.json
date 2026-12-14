@@ -1,0 +1,94 @@
+{
+ "scenario": "haul_nominal",
+ "seeds": 25,
+ "estimator": "ekf",
+ "variants": {
+  "baseline": {
+   "gauss_markov_removed": false,
+   "filter_gnss_sigma_m": 0.5,
+   "nees_mean": 8.363044144979426,
+   "nees_bounds": [
+    5.610474269931688,
+    8.540945165040162
+   ],
+   "nees_in_bounds": 0.4777327935222672,
+   "nees_above": 0.41295546558704455,
+   "nees_below": 0.10931174089068826,
+   "nees_pos_mean": 3.7572507940339315,
+   "nees_pos_bounds": [
+    1.2942945478263461,
+    2.8568078075002568
+   ],
+   "nees_pos_in_bounds": 0.145748987854251,
+   "per_state_e2_over_P": {
+    "px": 1.8423,
+    "py": 1.9219,
+    "psi": 1.1932,
+    "v": 0.4396,
+    "bg": 0.7169,
+    "ba": 1.9113,
+    "s": 0.2522
+   },
+   "gnss_nis_mean": 1.2608006471025828,
+   "pos_rmse_mean": 0.2533250530742428
+  },
+  "no_gm_R050": {
+   "gauss_markov_removed": true,
+   "filter_gnss_sigma_m": 0.5,
+   "nees_mean": 5.345965678315469,
+   "nees_bounds": [
+    5.610474269931688,
+    8.540945165040162
+   ],
+   "nees_in_bounds": 0.3441295546558704,
+   "nees_above": 0.0728744939271255,
+   "nees_below": 0.582995951417004,
+   "nees_pos_mean": 0.9866423400306056,
+   "nees_pos_bounds": [
+    1.2942945478263461,
+    2.8568078075002568
+   ],
+   "nees_pos_in_bounds": 0.14979757085020243,
+   "per_state_e2_over_P": {
+    "px": 0.4866,
+    "py": 0.5042,
+    "psi": 1.1478,
+    "v": 0.4338,
+    "bg": 0.692,
+    "ba": 1.9109,
+    "s": 0.247
+   },
+   "gnss_nis_mean": 1.2520166752284303,
+   "pos_rmse_mean": 0.13244012909456443
+  },
+  "no_gm_R040": {
+   "gauss_markov_removed": true,
+   "filter_gnss_sigma_m": 0.4,
+   "nees_mean": 5.734742391703293,
+   "nees_bounds": [
+    5.610474269931688,
+    8.540945165040162
+   ],
+   "nees_in_bounds": 0.4089068825910931,
+   "nees_above": 0.0931174089068826,
+   "nees_below": 0.4979757085020243,
+   "nees_pos_mean": 1.3763437151692415,
+   "nees_pos_bounds": [
+    1.2942945478263461,
+    2.8568078075002568
+   ],
+   "nees_pos_in_bounds": 0.4898785425101215,
+   "per_state_e2_over_P": {
+    "px": 0.6778,
+    "py": 0.7018,
+    "psi": 1.1976,
+    "v": 0.4335,
+    "bg": 0.7033,
+    "ba": 1.911,
+    "s": 0.2322
+   },
+   "gnss_nis_mean": 1.864444320504058,
+   "pos_rmse_mean": 0.13784610787459797
+  }
+ }
+}

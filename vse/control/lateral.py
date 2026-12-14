@@ -136,6 +136,17 @@ class LinearMPC:
         Kfull = np.linalg.solve(H, Gam.T @ Qx @ Phi)
         return Kfull[0]
 
+    def prev_input_gain(self, v):
+        """Unconstrained first-move gain on the previous command u_prev (rate penalty r_d).
+
+        On a straight path the first move is u = -gain(v) @ (e_y, e_psi, delta_hat)
+        + prev_input_gain(v) * u_prev, so the controller has memory of its last output.
+        """
+        _, _, _, _, Dm, H = self._condensed(v, np.zeros(self.N))
+        e0 = np.zeros(self.N)
+        e0[0] = 1.0
+        return float(self.r_d * np.linalg.solve(H, Dm.T @ e0)[0])
+
     def __call__(self, path, x, y, psi, v):
         import time
         v = max(v, 1.0)

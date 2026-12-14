@@ -41,11 +41,21 @@ if [ -z "${SKIP_RL:-}" ] && [ -x /opt/ros/jazzy/lib/robot_localization/ekf_node 
 else
   echo "=== robot_localization comparison skipped" | tee -a "$LOG"
 fi
-# pytest exits non-zero when a requirement fails; that is reported, not fatal.
+# pytest exits 1 when a requirement fails; that is reported, not fatal. Any other
+# non-zero exit (2 interrupted, 3 internal error, 4 usage, 5 no tests) means no
+# valid evidence, so the step fails and the old evidence file is not reused.
+# Plugin autoload is off so that pytest plugins of a sourced ROS environment
+# (launch_testing) cannot break the run; the project plugin is loaded by pytest.ini.
 echo "=== [$(date +%H:%M:%S)] pytest (unit / sim / replay)" | tee -a "$LOG"
-$NICE "$PY" -m pytest -q --junitxml=results/tests/pytest.xml --vnv-report results/vnv/pytest.json \
-  >> "$LOG" 2>&1
-echo "    pytest exit $?" | tee -a "$LOG"
+rm -f results/vnv/pytest.json results/tests/pytest.xml
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $NICE "$PY" -m pytest -q --junitxml=results/tests/pytest.xml \
+  --vnv-report results/vnv/pytest.json >> "$LOG" 2>&1
+rc=$?
+echo "    pytest exit $rc" | tee -a "$LOG"
+if [ $rc -gt 1 ] || [ ! -s results/vnv/pytest.json ]; then
+  echo "    FAILED (no valid pytest evidence)" | tee -a "$LOG"
+  FAILED_STEPS+=("pytest")
+fi
 step "traceability matrix" "$PY" -m vnv matrix --pytest results/vnv/pytest.json \
   --gtest results/tests/gtest.xml --out results/vnv
 step "report + plots" "$PY" scripts/make_report.py

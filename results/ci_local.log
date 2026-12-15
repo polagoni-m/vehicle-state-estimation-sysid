@@ -1,7 +1,7 @@
 === [17:35:34] build C++ (cmake)
 -- Configuring done (0.0s)
 -- Generating done (0.0s)
--- Build files have been written to: /home/mayank/ws/vehicle-state-estimation-sysid/build/cpp
+-- Build files have been written to: /work/vehicle-state-estimation-sysid/build/cpp
 [ 42%] Built target vse_ekf
 [ 71%] Built target ekf_replay
 [100%] Built target test_ekf
@@ -91,7 +91,7 @@ haul_outage
   dr {'pos_rmse_mean': 85.6252, 'pos_rmse_max': 216.141, 'yaw_rmse_deg_mean': 30.3622, 'v_rmse_mean': 0.1737, 'cep50': 52.8119, 'cep95': 217.7508, 'lat_p95': 152.4766, 'lat_p99': 268.9021, 'us_per_step_mean': 6.9961, 'pos_rmse_outage': 86.6603, 'cep50_outage': 49.9824, 'cep95_outage': 173.3953, 'lat_p95_outage': 127.6401, 'lat_p99_outage': 226.7663, 'pos_max_outage': 291.1205, 'recovery_err_5s_max': 313.0275}
     ok
 === [17:36:28] closed-loop control + margins
-/home/mayank/ws/vehicle-state-estimation-sysid/.venv/lib/python3.12/site-packages/scipy/signal/_filter_design.py:1234: BadCoefficients: Badly conditioned filter coefficients (numerator): the results may be meaningless
+/work/vehicle-state-estimation-sysid/.venv/lib/python3.12/site-packages/scipy/signal/_filter_design.py:1234: BadCoefficients: Badly conditioned filter coefficients (numerator): the results may be meaningless
   b, a = normalize(b, a)
 stanley ekf {'figure8': {'xte_rms_mean': 0.369, 'xte_rms_max': 0.369, 'xte_max': 0.726, 'heading_rms_deg_mean': 1.326, 'speed_rms_max': 0.057}, 'lane_change': {'xte_rms_mean': 0.221, 'xte_rms_max': 0.221, 'xte_max': 0.636, 'heading_rms_deg_mean': 0.986, 'speed_rms_max': 0.053}, 'haul_nominal': {'xte_rms_mean': 0.216, 'xte_rms_max': 0.224, 'xte_max': 1.084, 'heading_rms_deg_mean': 0.746, 'speed_rms_max': 0.206}, 'haul_outage': {'xte_rms_mean': 0.328, 'xte_rms_max': 0.468, 'xte_max': 1.55, 'heading_rms_deg_mean': 0.821, 'speed_rms_max': 0.205, 'xte_max_outage': 1.533}}
 stanley truth {'figure8': {'xte_rms_mean': 0.03, 'xte_rms_max': 0.03, 'xte_max': 0.12, 'heading_rms_deg_mean': 1.036, 'speed_rms_max': 0.058}, 'lane_change': {'xte_rms_mean': 0.086, 'xte_rms_max': 0.086, 'xte_max': 0.229, 'heading_rms_deg_mean': 0.584, 'speed_rms_max': 0.023}, 'haul_nominal': {'xte_rms_mean': 0.083, 'xte_rms_max': 0.083, 'xte_max': 0.289, 'heading_rms_deg_mean': 0.655, 'speed_rms_max': 0.207}, 'haul_outage': {'xte_rms_mean': 0.083, 'xte_rms_max': 0.083, 'xte_max': 0.289, 'heading_rms_deg_mean': 0.655, 'speed_rms_max': 0.207, 'xte_max_outage': 0.281}}
@@ -111,12 +111,12 @@ speed_rms_max 0.20810793208069464 xte_max_outage 1.5326944899591979
 }
     ok
 === [17:38:01] robot_localization haul_outage_s0
-wrote 40584 messages to /home/mayank/ws/vehicle-state-estimation-sysid/ros_compare/work/haul_outage_s0/bag
-12835 /home/mayank/ws/vehicle-state-estimation-sysid/ros_compare/work/haul_outage_s0/rl_odom.csv
+wrote 40584 messages to /work/vehicle-state-estimation-sysid/ros_compare/work/haul_outage_s0/bag
+12835 /work/vehicle-state-estimation-sysid/ros_compare/work/haul_outage_s0/rl_odom.csv
     ok
 === [17:39:19] robot_localization haul_nominal_s0
-wrote 41084 messages to /home/mayank/ws/vehicle-state-estimation-sysid/ros_compare/work/haul_nominal_s0/bag
-12835 /home/mayank/ws/vehicle-state-estimation-sysid/ros_compare/work/haul_nominal_s0/rl_odom.csv
+wrote 41084 messages to /work/vehicle-state-estimation-sysid/ros_compare/work/haul_nominal_s0/bag
+12835 /work/vehicle-state-estimation-sysid/ros_compare/work/haul_nominal_s0/rl_odom.csv
     ok
 === [17:40:39] robot_localization compare
 haul_outage_s0 robot_localization {'pos_rmse': 4.119, 'yaw_rmse_deg': 1.071, 'cep50': 0.468, 'cep95': 10.062, 'lat_p95': 9.309, 'lat_p99': 13.26, 'pos_max': 14.414, 'pos_rmse_outage': 3.772, 'cep95_outage': 7.005, 'lat_p99_outage': 6.734}

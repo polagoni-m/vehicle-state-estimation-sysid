@@ -278,7 +278,7 @@ cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Release && cmake --build build/cpp 
 `ros_compare/run_rl.sh LOG.npz RATE` writes a rosbag2 from a log, runs
 `ekf_node` and records its odometry (it uses `ROS_DOMAIN_ID=78`).
 `.github/workflows/ci.yml` defines the same pipeline (5 seeds, no ROS) on
-`ubuntu-24.04`. It is kept in the repository but has not been run on GitHub.
+`ubuntu-24.04` and runs on GitHub Actions on every push and pull request.
 
 ## Limitations
 

@@ -245,7 +245,7 @@ Failing requirements and their problem reports (`requirements/problem_reports.ya
 | CTL-007 | xte max in outage = 1.533 m (<= 1.5 m) | PR-003 | Same estimator drift. With truth feedback, xte in outage is 0.27-0.64 m, so the control loop itself is not the cause. |
 | CTL-006 | Stanley PM = 26.8 deg (>= 45 deg) | PR-004 | The Stanley heading term has fixed unity gain. The crossover at 2.03 rad/s, near the steering-actuator pole, plus the 50 ms delay, removes the phase. Even k = 0.2 only reaches 43.1 deg. |
 
-The limits were frozen at commit 8a9708d. They remain as committed, and the
+The limits were frozen at commit 058ef5f. They remain as committed, and the
 failures stay visible in the matrix next to their problem reports.
 
 ## How to run

@@ -1,5 +1,9 @@
 # vehicle-state-estimation-sysid
 
+![EKF vs dead reckoning through a simulated GNSS outage](docs/media/demo.gif)
+
+*Simulation log replay: the repo's NumPy EKF (GNSS + IMU + wheel speed) and dead-reckoning baseline re-run on the committed simulated haul-truck log `data/logs/haul_outage_s0.npz`, t = 140 to 196 s around the 150-180 s GNSS outage: top-down view vs ground truth and position error on a log scale; 6x speed*
+
 State estimation, system identification and path-tracking control for a
 **simulated** Ackermann vehicle: a 60 t haul-truck-like dynamic bicycle model
 with GNSS, IMU and wheel-speed sensor models. All work here is simulation and

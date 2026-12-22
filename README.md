@@ -301,3 +301,7 @@ cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Release && cmake --build build/cpp 
   configuration (`ros_compare/ekf_template.yaml`), so it is a baseline, not
   a tuned comparison.
 - Runtime numbers come from a shared laptop under WSL2 and are indicative only.
+
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.

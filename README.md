@@ -133,7 +133,9 @@ scenario, first 10 s excluded.
 | haul_outage | ukf | 0.460 | 0.318 | 0.023 | 0.928 | 7.73 | 0.445 | 1.26 |
 | haul_outage | dr | 85.625 | 30.362 | 0.174 | 86.660 | n/a | n/a | n/a |
 
-EKF outlier rejection (haul_nominal): 1557/1557 multipath epochs rejected (1.000); clean fixes rejected: 0.0008; forced accepts: 0.
+The dead-reckoning rows (dr) never use GNSS, so they include the drift built up since t = 0, not only the drift inside the outage.
+
+EKF outlier rejection (haul_nominal): 1557/1557 multipath epochs rejected (1.000), with simulated jumps of 4 to 15 m; clean fixes rejected: 0.0008; forced accepts: 0.
 
 Accuracy qualification (`results/accuracy_qualification.md`):
 
@@ -143,7 +145,7 @@ Accuracy qualification (`results/accuracy_qualification.md`):
 | EKF | inside outage windows | 0.630 | 1.768 | 1.573 | 2.273 | 0.929 |
 | UKF | no outage (haul_nominal) | 0.213 | 0.438 | 0.379 | 0.497 | 0.253 |
 | UKF | inside outage windows | 0.630 | 1.766 | 1.573 | 2.273 | 0.928 |
-| Dead reckoning (IMU + odometry) | inside outage windows | 49.982 | 173.395 | 127.640 | 226.766 | 86.660 |
+| Dead reckoning (IMU + odometry), uncalibrated, running from t = 0 | inside outage windows | 49.982 | 173.395 | 127.640 | 226.766 | 86.660 |
 
 robot_localization `ekf_node` on the same logs, seed 0 only
 (`results/robot_localization_compare.json`):
@@ -175,7 +177,7 @@ Frequency response: magnitude RMS error 0.34 dB, phase RMS error 1.42 deg over 3
 ### Control (`results/control.json`, `results/control_runs.csv`)
 
 xte = cross-track error of the true rear axle. EKF rows: worst of seeds 0-4
-on haul_*, seed 0 elsewhere. Selected rows; the full table is in
+on haul_* (heading: mean of the seeds), seed 0 elsewhere. Selected rows; the full table is in
 `results/summary.md`.
 
 | Controller | Feedback | Scenario | xte RMS (m) | xte max (m) | heading RMS (deg) | speed RMS (m/s) | xte max in outage (m) |
@@ -229,7 +231,7 @@ limit, not because of an error in the test code.
 
 ## Traceability matrix (`results/vnv/traceability_matrix.md`)
 
-25 requirements, all verified: **19 PASS, 6 FAIL, 0 NOT TESTED**.
+25 requirements, all evaluated: **19 PASS, 6 FAIL, 0 NOT TESTED**.
 
 | Category | Requirements | PASS | FAIL |
 |---|---|---|---|
